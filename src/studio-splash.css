@@ -1,0 +1,70 @@
+/* Standard startup only. Custom mod splash screens keep their own layout. */
+#splash:not(.mod-splash) {
+  --splash-color: 195, 207, 225;
+  --splash-logo: url("brand-icons/default.png");
+  background: radial-gradient(ellipse at 50% 43%, rgba(var(--splash-color), .12), transparent 49%), #101116;
+  color: #f7f8fb;
+  transition: opacity 240ms ease;
+}
+#splash[data-brand="snow"] { --splash-color: 113, 171, 255; }
+#splash[data-brand="summer"] { --splash-color: 150, 238, 58; }
+#splash[data-brand="autumn"] { --splash-color: 255, 142, 48; }
+#splash[data-brand="halloween"] { --splash-color: 255, 106, 40; }
+#splash[data-brand="rain"] { --splash-color: 102, 166, 250; }
+#splash[data-brand="newyear"] { --splash-color: 143, 191, 255; }
+#splash[data-brand="miami"] { --splash-color: 229, 71, 220; }
+#splash:not(.mod-splash) .sp-stage {
+  width: min(90vw, 560px); gap: 12px; transition: opacity 200ms ease, transform 240ms ease; transform: none;
+}
+#splash:not(.mod-splash) .sp-mark {
+  width: clamp(148px, 30vmin, 240px); height: auto; aspect-ratio: 1;
+  overflow: visible; border-radius: 0; box-shadow: none; animation: none;
+  filter: drop-shadow(0 0 16px rgba(var(--splash-color), .20));
+}
+#splash:not(.mod-splash) .sp-mark img { width: 100%; height: 100%; object-fit: contain; }
+#splash:not(.mod-splash) .sp-mark::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  mask-image: var(--splash-logo); mask-size: contain; mask-repeat: no-repeat;
+  -webkit-mask-image: var(--splash-logo); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat;
+  background: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.32) 50%, transparent 62%) 100% 0 / 300% 100%;
+  animation: zm-splash-light 1.65s ease-in-out infinite;
+}
+@keyframes zm-splash-light { 0% {background-position:100% 0} 75%,100% {background-position:0 0} }
+#splash:not(.mod-splash) .sp-word {
+  display:block; font-size:clamp(23px, 5.2vmin, 43px); text-align:center; line-height:1.2;
+  letter-spacing:-.035em; overflow-wrap:anywhere; max-width:100%;
+}
+#splash:not(.mod-splash) .sp-word b {display:block; font-weight:inherit;}
+#splash:not(.mod-splash) .sp-word u {animation:none;}
+#splash:not(.mod-splash) .sp-progress {
+  width: min(180px, 48vw); height: 4px; border-radius: 8px; overflow:hidden; margin-top: 15px;
+  background: rgba(var(--splash-color), .17);
+}
+#splash:not(.mod-splash) .sp-progress i {
+  display:block; width:45%; height:100%; border-radius:inherit;
+  background: rgb(var(--splash-color)); animation:zm-splash-progress 1.1s ease-in-out infinite;
+}
+@keyframes zm-splash-progress {0% {transform:translateX(-105%)} 100% {transform:translateX(230%)}}
+#splash:not(.mod-splash).hide .sp-stage {opacity:0; transform:scale(.985); filter:none;}
+#splash:not(.mod-splash) .sp-ver {opacity:.42; animation:none;}
+body:is(.lite,.no-motion) #splash:not(.mod-splash) .sp-mark::after, body:is(.lite,.no-motion) #splash:not(.mod-splash) .sp-progress i {animation:none;}
+@media (prefers-reduced-motion: reduce) {
+  #splash:not(.mod-splash), #splash:not(.mod-splash) .sp-stage {transition:none;}
+  #splash:not(.mod-splash) .sp-mark::after, #splash:not(.mod-splash) .sp-progress i {animation:none;}
+}
+
+/* Android: original alpha-channel logo, no rectangular mask or moving full-image filter. */
+html[data-zm-platform="android"] #splash:not(.mod-splash) {
+  background: radial-gradient(ellipse at 50% 46%, rgba(var(--splash-color), .16), transparent 49%), #101116;
+}
+html[data-zm-platform="android"] #splash:not(.mod-splash) .sp-stage {gap:8px;}
+html[data-zm-platform="android"] #splash:not(.mod-splash) .sp-mark {
+  width:clamp(150px,47vw,225px); background:transparent; filter:none; animation:zm-mobile-splash-in .42s ease-out both;
+}
+html[data-zm-platform="android"] #splash:not(.mod-splash) .sp-mark img {background:transparent; border-radius:0;}
+html[data-zm-platform="android"] #splash:not(.mod-splash) .sp-mark::after {content:none;animation:none;}
+html[data-zm-platform="android"] #splash:not(.mod-splash) .sp-word {font-size:clamp(22px,6.4vw,31px);}
+html[data-zm-platform="android"] #splash:not(.mod-splash) .sp-progress {width:clamp(95px,36vw,150px);height:3px;margin-top:13px;}
+@keyframes zm-mobile-splash-in {from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){html[data-zm-platform="android"] #splash:not(.mod-splash) .sp-mark{animation:none;}}
+body:is(.lite,.no-motion) #splash:not(.mod-splash) .sp-mark{animation:none;}

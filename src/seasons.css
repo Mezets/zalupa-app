@@ -1,0 +1,62 @@
+#seasonLayer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+#seasonLayer[hidden] { display: none; }
+#seasonLayer canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#seasonLayer::before, #seasonLayer::after { content: ""; position: absolute; inset: 0; }
+#seasonLayer::before { background: var(--scene); }
+#seasonLayer::after { opacity: 0; background: radial-gradient(ellipse at 50% 100%, var(--glow), transparent 70%); }
+#seasonLayer.track-pulse::after { animation: scene-pulse 1.2s ease-out; }
+@keyframes scene-pulse { 35% { opacity: .62; } }
+#seasonLayer[data-effect="rain"] {
+  --scene: radial-gradient(ellipse at top, #365e914f, transparent 74%), linear-gradient(170deg, #18263b4a, transparent);
+}
+#seasonLayer[data-effect="snow"] {
+  --scene: radial-gradient(ellipse at top right, #88b5ee46, transparent 68%);
+}
+#seasonLayer[data-effect="halloween"] {
+  --scene: radial-gradient(ellipse at 16% 85%, #e6651d55, transparent 53%), radial-gradient(ellipse at 85% 12%, #642a975e, transparent 57%);
+  --glow: #ff6b26a0;
+}
+#seasonLayer[data-effect="newyear"] {
+  --scene: radial-gradient(ellipse at top, #3e84ab50, transparent 60%), radial-gradient(ellipse at bottom left, #436ba84a, transparent 65%);
+  --glow: #78d3ffa0;
+}
+#seasonLayer[data-effect="autumn"] {
+  --scene: radial-gradient(ellipse at 16% 10%, #a34c325c, transparent 60%), radial-gradient(ellipse at 85% 90%, #ca8c3950, transparent 55%);
+  --glow: #f5ad51a0;
+}
+#seasonLayer[data-effect="summer"] {
+  --scene: radial-gradient(ellipse at 86% 8%, #e9bf6250, transparent 42%), radial-gradient(ellipse at 10% 88%, #23b2ae58, transparent 60%);
+  --glow: #4fdfd2a0;
+}
+
+#seasonLayer[data-effect="halloween"]::before {
+  background: radial-gradient(circle at 85% 15%, #ffbb6048 0 2.8rem, #e9872920 3rem, transparent 5rem), var(--scene);
+}
+#seasonLayer[data-effect="summer"]::before {
+  background: radial-gradient(ellipse at 85% 3%, #ffda8260, transparent 30%), var(--scene);
+}
+
+body { --garland-height: 44px; }
+#garlandSlot { height: var(--garland-height); flex: none; }
+
+#seasonLayer canvas { opacity:.38; }
+#garlandSlot[hidden] { display:block; height:0; }
+
+.app-icons { display:flex; flex-wrap:wrap; gap:8px; min-width:0; padding:10px; border:1px solid var(--border); border-radius:12px; }
+.app-icons button { display:grid; place-items:center; gap:6px; padding:8px; min-width:70px; font-size:12px; }
+.app-icons button[aria-pressed="true"] { outline:2px solid var(--accent); outline-offset:-2px; }
+.app-icons img { width:34px; height:34px; border-radius:8px; }
+.logo .app-icon-live { width:24px; height:24px; border-radius:6px; vertical-align:middle; margin-inline-end:7px; }
+
+/* Майами в духе открытки 80-х: закат, пастельные розовый и персиковый на тёмно-сливовой основе */
+body[data-season="miami"] {
+  --bg:#1a0b2a; --fg:#fff4ee; --muted:rgba(255,226,214,.7);
+  --glass:rgba(48,16,64,.46); --glass-strong:rgba(78,26,92,.62); --border:rgba(255,168,150,.34);
+  --shadow:0 20px 60px rgba(40,6,50,.5);
+  --accent:#ff7aa8; --accent-fg:#2a0c33; --bar:rgba(40,12,56,.82); --glass-solid:rgba(40,12,56,.95);
+}
+#seasonLayer[data-effect="miami"] { --scene: none; --glow:#ffb07a99; }
+#seasonLayer[data-effect="miami"] canvas { opacity:1; }
+#seasonLayer[data-effect="miami"]::before {
+  background: radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(26,6,40,.55) 100%);
+}

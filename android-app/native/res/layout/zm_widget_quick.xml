@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/zmw_root" android:layout_width="match_parent" android:layout_height="match_parent">
+<FrameLayout android:id="@+id/zmw_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" android:background="@drawable/zm_widget_bg">
+<ImageView android:id="@+id/zmw_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="5dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+<ImageButton android:id="@+id/zmw_open" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_logo_large" android:scaleType="fitCenter" android:contentDescription="Открыть ZalupaMusic" android:background="@drawable/zm_widget_control" android:padding="8dp" android:layout_margin="2dp" /><ImageButton android:id="@+id/zmw_favorites" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_w_heart" android:scaleType="fitCenter" android:contentDescription="Любимое" android:background="@drawable/zm_widget_control" android:padding="10dp" android:layout_margin="2dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+<ImageButton android:id="@+id/zmw_playlists" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_w_playlist" android:scaleType="fitCenter" android:contentDescription="Плейлисты" android:background="@drawable/zm_widget_control" android:padding="10dp" android:layout_margin="2dp" /><ImageButton android:id="@+id/zmw_wave" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_w_radio" android:scaleType="fitCenter" android:contentDescription="Моя волна" android:background="@drawable/zm_widget_control" android:padding="10dp" android:layout_margin="2dp" />
+</LinearLayout>
+</LinearLayout>
+</FrameLayout></FrameLayout>

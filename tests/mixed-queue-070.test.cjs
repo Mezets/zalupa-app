@@ -1,0 +1,9 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const fs=require('node:fs');
+const {localQueueEntry,queueCandidates}=require('../src/online.js');
+const local=localQueueEntry({id:'abcdefghijk',title:'Local',artist:'Artist',path:'C:/private/song.wav'}), video={id:'abcdefghijk',title:'Video'},other={id:'12345678901'};
+const q=[video,local,other];
+test('local queue keys are qualified and do not export file paths',()=>{a.notEqual(local.id,video.id);a.equal(local.localId,video.id);a.equal(local.path,undefined);a.equal(localQueueEntry({id:'s',provider:'stream'}),null);a.equal(localQueueEntry(null),null);});
+test('mixed queue transitions in both directions without wrapping by default',()=>{a.deepEqual(queueCandidates(q,0,1),[1,2]);a.deepEqual(queueCandidates(q,1,1),[2]);a.deepEqual(queueCandidates(q,2,-1),[1,0]);a.deepEqual(queueCandidates(q,2,1),[]);a.deepEqual(queueCandidates(q,0,-1),[]);});
+test('repeat all and repeat one obey mixed queue boundaries',()=>{a.deepEqual(queueCandidates(q,2,1,{repeat:1}),[0,1]);a.deepEqual(queueCandidates(q,0,-1,{repeat:1}),[2,1]);a.deepEqual(queueCandidates(q,1,1,{repeat:2,automatic:true}),[1]);a.deepEqual(queueCandidates(q,1,1,{repeat:2}),[2]);a.deepEqual(queueCandidates([local],0,1,{repeat:1}),[0]);});
+test('shuffle candidate list does not repeat current or duplicate indices',()=>{const v=queueCandidates(q,1,1,{shuffle:true,random:()=>0});a.deepEqual(v.sort(),[0,2]);a.deepEqual(queueCandidates(q,-1,1),[]);a.deepEqual(queueCandidates(q,1,0),[]);});
+test('mixed queue routes the native next, previous, end and dialog on both platforms',()=>{for(const f of ['src/player.js','android-app/src/main.js']){const s=fs.readFileSync(f,'utf8');a.match(s,/localStep\?\.\(1\)/);a.match(s,/localStep\?\.\(-1\)/);a.match(s,/localStep\?\.\(1,true\)/);a.match(s,/playQueued\(id,autoplay,modes\)/);a.match(s,/mixedLocal\?\.\(\)\?window\.ZmOnline\.openQueue/);}});

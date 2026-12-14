@@ -1,0 +1,392 @@
+<!doctype html>
+<html data-zm-account-locked lang="ru" data-theme="dark" data-zm-platform="android">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0a0c">
+<title>ZalupaMusic</title>
+<link id="zmFavicon" rel="icon" type="image/png" href="brand-icons/favicon-default.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="daily.css">
+<link rel="stylesheet" href="seasons.css">
+<link rel="stylesheet" href="artists.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="profile-choice.css">
+<link rel="stylesheet" href="studio-font.css">
+<link rel="stylesheet" href="studio-splash.css">
+<link rel="stylesheet" href="together.css">
+<link rel="stylesheet" href="online.css">
+<link rel="stylesheet" href="audio-lab.css">
+<link rel="stylesheet" href="visual.css">
+<link rel="stylesheet" href="mobile-layout.css">
+</head>
+<body>
+<div id="splash" data-brand="default">
+  <div class="sp-stage">
+    <div class="sp-mark"><img src="brand-icons/splash-default.png" alt=""></div>
+    <div class="sp-word" aria-label="ZalupaMusic"><b>ZalupaMusic</b></div>
+    <div class="sp-progress" role="progressbar" aria-label="Loading"><i></i></div>
+  </div>
+  <div class="sp-ver" data-zm-version></div>
+</div>
+<script src="studio-splash.js"></script>
+<div class="studio-light" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bg"><div class="sparks" id="sparks"></div><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<div id="seasonLayer" aria-hidden="true" hidden><canvas></canvas></div>
+<div id="app">
+  <header class="top">
+    <h1 class="logo"><img class="app-icon-live" src="brand-icons/splash-default.png" alt="">Zalupa<span>Music</span></h1>
+    <div class="top-r">
+      <span id="dot" class="dot" aria-label="Связь с ПК"></span>
+      <button id="eqBtn" class="icon-btn" aria-label="Эквалайзер"></button>
+      <button id="syncTop" class="icon-btn" aria-label="Обновить"></button>
+      <button id="themeBtn" class="icon-btn" aria-label="Настройки"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="9" cy="18" r="2" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <!-- полоска прогресса синхронизации -->
+  <div id="syncBanner" class="banner hidden">
+    <span id="bannerText">Синхронизация…</span>
+    <div class="bar"><i id="bannerBar"></i></div>
+  </div>
+
+  <div id="garlandSlot" aria-hidden="true" hidden></div>
+<section id="v-online" class="view"><div class="online-shell" data-i18n-ignore><div class="zm-search-sources" role="group" aria-label="Источник поиска" data-i18n-ignore><button type="button" class="btn zm-source-local" data-search-source="local" aria-pressed="false">На устройстве</button><button type="button" class="btn zm-source-youtube" data-search-source="youtube" aria-pressed="true"><span class="zm-youtube-mark" aria-hidden="true"></span> YouTube</button></div><div id="onlineGate" class="online-gate"><button id="onlineConnect" class="btn primary online-connect-big" type="button"><svg class="online-google-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.5l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 28a12 12 0 0 1 0-8V14.8H5.8a20 20 0 0 0 0 18.4z"/><path fill="#EA4335" d="M24 11.6c3 0 5.7 1 7.8 3l5.8-5.7A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 14.8l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/></svg> Войти через Google</button><div class="online-login-options"><label class="online-remember"><span class="zm-toggle-control"><input id="onlineAllowRating" type="checkbox" role="switch" checked><span class="zm-toggle-track" aria-hidden="true"></span></span> <span>Управление лайками YouTube</span></label><small class="online-note" id="onlineRatingNotice">При входе Google запросит расширенный доступ для лайков.</small><label id="onlineRememberRow" class="online-remember"><span class="zm-toggle-control"><input id="onlineRemember" type="checkbox" role="switch"><span class="zm-toggle-track" aria-hidden="true"></span></span> <span>Запоминать вход Google</span></label></div><div id="onlineGateStatus"></div></div><div id="onlineAuthed" hidden>
+<header class="online-head"><h2>YouTube</h2><details class="online-profile-menu"><summary id="onlineIdentity" hidden aria-label="Аккаунт Google"><img id="onlineAvatar" alt="" hidden><span id="onlineAvatarFallback" aria-hidden="true">G</span><strong id="onlineName">Google</strong><span aria-hidden="true">⌄</span></summary><div class="online-profile-pop"><small>Google подключён</small><button id="onlineHelpToggle" class="btn" type="button">О YouTube и диагностике</button><button id="onlineDisconnect" class="btn" type="button" disabled hidden>Отключить Google</button></div></details></header>
+<form id="onlineForm"><input id="onlineQuery" class="input" type="search" maxlength="180" required placeholder="Треки, клипы, жанры…" aria-label="Поиск музыки и клипов YouTube"><button id="onlineSearchButton" class="btn primary" type="submit" aria-label="Найти в YouTube"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4" stroke-linecap="round"/></svg></button></form>
+<div id="onlineApiIssue" class="online-api-issue" hidden><div><strong>Нет доступа к YouTube API</strong><p id="onlineApiMessage" class="online-note" role="status">Проверьте YouTube Data API v3 в Google Cloud.</p></div><button id="onlineRetry" class="btn" type="button">Повторить</button></div><div id="onlineLibraryStatus"><p id="onlineAccountStatus" class="online-note" role="status"></p></div><p id="onlineStatus" role="status" class="online-note"></p>
+<div class="online-library-links" role="group" aria-label="Библиотека YouTube"><button id="onlineOpenPlaylists" class="btn" type="button" aria-label="Плейлисты YouTube">Плейлисты</button><button id="onlineOpenLikes" class="btn" type="button" aria-label="Лайки YouTube">Лайки</button></div>
+<details class="online-account" id="onlineAccount"><summary>Моя библиотека</summary><div id="onlineAccountLibrary" hidden><div class="online-actions online-library-tabs" hidden><button id="onlinePlaylists" class="btn" type="button">Плейлисты</button><button id="onlineLikes" class="btn" type="button">Понравившиеся</button></div><div id="onlineAccountResults"></div><button id="onlineAccountMore" class="btn" type="button" hidden>Ещё</button></div></details>
+<div id="onlineResultSection" hidden><div id="onlineResults"></div><button id="onlineMore" type="button" class="btn" hidden>Ещё результаты</button></div>
+
+<details class="online-account" id="onlineQueueSection" hidden><summary>Очередь <span id="onlineQueueCount"></span></summary><div class="online-actions"><button id="onlinePlayAll" type="button" class="btn" aria-label="Играть очередь"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 5 12 7-12 7z" stroke-linejoin="round"/></svg></button><button id="onlineClear" type="button" class="btn" aria-label="Очистить очередь"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="onlineQueue"></div></details>
+<details class="online-help" id="onlineHelp" hidden><summary>О YouTube и диагностике</summary><p class="online-note">Музыкальные видео YouTube. Лайки требуют расширенного доступа Google. Локальные лайки независимы. Аудиоэффекты YouTube недоступны.</p><p class="online-note online-short"><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Условия YouTube</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Конфиденциальность Google</a></p><button id="onlinePlayerTest" type="button" class="btn">Проверить плеер</button></details>
+</div></div></section>
+  <!-- ПЛЕЕР -->
+  <section id="v-player" class="view active">
+  <div class="p-main">
+    <div id="onlineVideo" data-i18n-ignore hidden></div>
+
+        
+    <div class="mix-reel" id="mixReel" aria-label="Подборки"></div>
+<div class="carousel-wrap"><div id="carousel" class="carousel"></div></div>
+    <div class="now">
+      
+      <div id="studioMixHeading" hidden aria-live="polite"></div><p id="npArtist" class="muted">Выбери трек в библиотеке</p>
+      <div id="npTags" class="tags"></div>
+          <div id="lyricsMount"></div>
+      <button id="shareTrack" class="btn" type="button" disabled>Поделиться треком</button>
+    </div>
+    <div class="studio-transport">
+    <div class="progress y-like-row">
+      <button id="bPlay" class="ctl track-play" aria-label="Играть"></button>
+      <div class="track-capsule"><div class="seek-clock"><span id="tCur">0:00</span><span class="seek-divider"> / </span><span id="tDur">0:00</span></div><h2 id="npTitle">Ничего не играет</h2><input id="seek" type="range" aria-label="Перемотка" min="0" max="1000" value="0"></div><button type="button" id="bLike" class="ctl track-like" aria-pressed="false" aria-label="В лайки" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-1 6 7 1 12 7c5-6 13-1 8 5Z"/></svg></button><button type="button" class="track-more" popovertarget="trackActions" aria-label="Меню трека"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+    </div>
+    <div class="controls compact-controls">
+      <button id="bShuffle" class="ctl sm" aria-label="Перемешать"></button>
+      <button id="bPrev" class="ctl" aria-label="Назад"></button>
+      <button id="bNext" class="ctl" aria-label="Вперёд"></button>
+      <button id="bRepeat" class="ctl sm" aria-label="Повтор"></button>
+    </div>
+    </div>
+    <details class="studio-queue"><summary>Дальше в очереди</summary><div id="studioTracks"></div></details>
+<div class="source glass">
+      <div class="seg-wrap">
+        <button id="srcPl" class="seg active">Плейлист</button>
+        <button id="srcWave" class="seg">ВОЛНА</button>
+      </div>
+      <select id="plSelect" class="select" aria-label="Выбрать плейлист"></select>
+      <div id="moods" class="moods hidden"></div>
+    </div>
+
+  </div>
+  
+  
+  <section class="player-playlists" aria-label="Плейлисты">
+    <button class="collection-heading" type="button" data-mobile-open="playlists"><span>Плейлисты</span><span aria-hidden="true">›</span></button>
+  </section>
+
+  </section>
+
+
+  <!-- ОБЗОР БИБЛИОТЕКИ -->
+  <section id="v-collection" class="view">
+    <h2 class="collection-title">Библиотека</h2>
+<section id="localRecommendations" class="zm-rec-section"></section>
+    <button type="button" class="collection-heading zm-likes-entry" id="openLikes"><span>Лайки</span><span class="collection-count" id="likesCount">0</span><span aria-hidden="true">›</span></button>
+    <div id="collectionLikes" class="list collection-tracks"></div>
+        <button type="button" class="btn zm-collection-search" data-mobile-open="library">⌕ Поиск музыки</button><button class="collection-heading" type="button" data-mobile-open="library"><span>Скачанное</span><span id="collectionTrackCount" class="collection-count"></span><span aria-hidden="true">›</span></button>
+    <div id="collectionTracks" class="list collection-tracks"></div>
+    <button class="collection-heading" type="button" data-mobile-open="playlists"><span>Плейлисты</span><span id="collectionPlaylistCount" class="collection-count"></span><span aria-hidden="true">›</span></button>
+    <div id="collectionPlaylists" class="collection-rail"></div><button id="dailyHint" class="collection-item studio-daily-tile" type="button" aria-controls="dailyMount" aria-expanded="false"><span class="collection-cover daily-art"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 4v56M4 32h56M12 12l40 40M52 12 12 52" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="13" stroke="currentColor" stroke-width="3"/></svg></span><span class="collection-item-title">Плейлисты дня</span><span class="collection-item-meta">Персональная подборка</span></button><div id="dailyMount" hidden></div>
+    <button class="collection-heading" type="button" data-mobile-open="artists"><span>Артисты</span><span id="collectionArtistCount" class="collection-count"></span><span aria-hidden="true">›</span></button>
+    <div id="collectionArtists" class="collection-rail"></div>
+  </section>
+  <section id="v-likes" class="view">
+    <button type="button" class="btn collection-back" data-mobile-open="collection">← Библиотека</button>
+    <div class="det-head"><h2 class="collection-title">Лайки</h2><button id="likesPlay" class="btn primary" type="button">▶ Играть</button></div>
+      <div id="likesImport" class="zm-likes-import"><button id="likesImportBtn" type="button" class="btn">Перенести плейлист</button><input id="likesImportFile" type="file" accept=".txt,text/plain" hidden></div>
+    <div id="likesTracks" class="list"></div>
+  </section>
+  <section id="v-playlists" class="view">
+    <button type="button" class="btn collection-back" data-mobile-open="collection">← Библиотека</button>
+    <h2 class="collection-title">Плейлисты</h2>
+  <!-- ПЛЕЙЛИСТЫ -->
+  <section class="player-playlists" aria-label="Плейлисты">
+
+    <div id="plGrid" class="grid"></div>
+    <div id="plDetail" class="hidden">
+      <div class="det-head">
+        <button id="plBack" class="icon-btn" aria-label="Назад">←</button>
+        <h2 id="plTitle"></h2>
+        <button id="plDl" class="icon-btn" aria-label="Скачать плейлист"></button>
+        <button id="plPlay" class="btn primary" aria-label="Играть"></button>
+      </div>
+
+        <div id="plList" class="list"></div>
+    </div>
+  </section>
+
+  </section>
+  <!-- ТРЕКИ -->
+    <section id="v-library" class="view">
+    <button type="button" class="btn collection-back" data-mobile-open="collection">← Библиотека</button>
+    <h2 class="collection-title">Скачанное</h2>
+      
+      <div id="mobileTagHead" class="tag-results-head" hidden><button id="mobileTagBack" type="button" class="btn">← К плееру</button><span class="tag" id="mobileTagTitle" data-i18n-ignore></span><button id="mobileTagClear" type="button" class="chip" aria-label="Сбросить фильтр">×</button></div>
+    <div class="search glass"><input id="q" placeholder="Поиск треков, артистов, тегов…" autocomplete="off" enterkeyhint="search"></div><div class="zm-search-sources" role="group" aria-label="Источник поиска" data-i18n-ignore><button type="button" class="btn zm-source-local" data-search-source="local" aria-pressed="true">На устройстве</button><button type="button" class="btn zm-source-youtube" data-search-source="youtube" aria-pressed="false"><span class="zm-youtube-mark" aria-hidden="true"></span> YouTube</button></div>
+    <div class="chips">
+      <button id="fAll" class="chip active">Все</button>
+      <button id="fLocal" class="chip">На телефоне</button>
+      <button id="mAiAnalyze" class="chip">ИИ-автотеги</button><span id="mAiStatus" class="muted" role="status"></span><button id="fAdd" class="chip">+ Добавить файлы</button>
+      <input id="fileIn" type="file" accept="audio/*,.zip,application/zip" multiple hidden>
+    </div>
+    <details class="mobile-library-tools" id="mobileManage"><summary>Управление треками</summary><div class="bulkbar" id="mobileBulk"><button class="chip" id="mSelect">Выбрать треки</button><button class="chip hidden" id="mSelectAll">Выбрать все</button><button class="chip hidden" id="mDeleteSelected">Удалить выбранные</button><button class="chip hidden" id="mResetSelectedTags">Сбросить теги выбранных</button><button class="chip" id="mResetTags">Сбросить все теги</button><button class="chip danger" id="mDeleteAll">Удалить все загрузки</button><span id="mSelectedCount" class="muted" role="status"></span></div></details>
+      <details class="mobile-library-tools" id="mobileFilters"><summary>Сортировка и фильтры</summary><div class="catalog-controls"><label class="catalog-order">Сортировка <select id="libraryOrder" class="select"><option value="">Порядок библиотеки</option><option value="title">По названию</option><option value="artist">По артисту</option><option value="newest">По добавлению (сначала новые)</option><option value="oldest">По добавлению (сначала старые)</option></select></label><div id="libraryFilters" class="catalog-filters"></div></div></details>
+      <div id="libList" class="list"></div>
+  </section>
+
+  <!-- СИНХРОНИЗАЦИЯ -->
+  <section id="v-artists" class="view"><button type="button" class="btn collection-back" data-mobile-open="collection">← Библиотека</button><div id="artistsRoot"></div></section>
+
+  <section id="v-sync" class="view">
+    <div class="glass card">
+      <h3>Компьютер</h3>
+      <p id="srvStatus" class="status">Не подключено</p>
+      <button class="btn wide" type="button" id="scanQr">Сканировать QR</button>
+      <details class="manual" open><summary>Подключить вручную</summary>
+      <p id="srvPending" class="status" role="status" hidden></p>
+      <button id="srvCancelLink" class="btn ghost" hidden>Отменить подключение</button>
+
+      <div class="sync-fields"><input id="srvInput" type="password" class="input" placeholder="Вставь ссылку с ПК (вкладка «Синхронизация»)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="btn-row">
+        <button id="srvPaste" class="btn">Вставить</button>
+        <button id="srvConnect" class="btn primary">Подключить</button>
+      </div>
+      <button id="srvFind" class="btn ghost wide">Повторить подключение</button></div>
+      </details>
+    </div>
+
+    <div class="glass card phone-appearance">
+      <h3>Синхронизация оформления</h3>
+      <p class="muted">Моды остаются выключенными.</p>
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Тема и цветовая гамма</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="receiveTheme" checked><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Кастомный шрифт</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="receiveFont" checked><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Моды</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="receiveMods"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Настройки звука (EQ и кроссфейд)</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="receiveAudio"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <button type="button" class="btn primary" id="receiveAppearance">Получить с ПК</button>
+      <p id="receiveAppearanceStatus" class="muted" role="status"></p>
+    </div>
+    <div class="glass card">
+      <h3>Треки на телефоне</h3>
+      <div class="flow" id="flow"><div class="node"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div class="lane"><i></i><i></i><i></i><i></i><i></i></div><div class="node phone"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div></div>
+      <p id="syncInfo" class="muted">—</p>
+      <div id="syncBox" class="hidden">
+        <p id="syncText" class="muted small"></p>
+        <div class="bar big"><i id="syncBar"></i></div>
+      </div>
+      <div id="syncErr" class="hidden errbox"><b>Не скачалось:</b><pre id="syncErrList"></pre><span class="muted small">Нажми «Синхронизировать» ещё раз — повторим только эти треки.</span></div>
+      <div class="btn-row">
+        <button id="syncGo" class="btn primary">Синхронизировать</button>
+        <button id="syncCancel" class="btn hidden">Отмена</button>
+      </div>
+    </div>
+
+    <div class="glass card">
+      <h3>Настройки</h3>
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Автосинхронизация новых треков</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="tAuto"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Скачивать только по Wi-Fi</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="tWifi"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Удалять с телефона то, что удалено на ПК</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="tClean"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <button id="battBtn" class="btn wide hidden">Разрешить работу в фоне (без ограничений батареи)</button>
+      <button id="notifBtn" class="btn wide hidden">Включить уведомление плеера</button>
+      <button id="wipeBtn" class="btn ghost danger wide">Удалить все загрузки с телефона</button>
+    </div>
+  </section>
+
+  <!-- Эквалайзер -->
+  <div id="eqSheet" class="sheet">
+    <div class="sheet-box glass">
+      <div class="sheet-head"><h3>Эквалайзер</h3><select id="eqPreset" class="select"></select><button id="eqReset" class="btn">Сброс</button><button id="eqClose" class="icon-btn" aria-label="Закрыть">✕</button></div>
+      <div id="eqBands" class="bands"></div>
+      <div class="eq-fade"><label for="mXfade">Кроссфейд: <b id="mXfadeValue">0</b> с</label><input id="mXfade" type="range" min="0" max="12" step="1" value="0"></div>
+    </div>
+  </div>
+
+  <section id="v-settings" class="view">
+    <h2>Настройки</h2>
+    <div class="settings-nav" aria-label="Разделы настроек">
+      <button class="btn" data-settings="permissions">Разрешения</button>
+      <button class="btn" data-settings="visual">Графика</button>
+
+        <button class="btn" data-settings="vocal-ai">ИИ-автотеги</button><button class="btn" data-settings="lang">Язык</button>
+      <button class="btn" data-settings="mods">Моды</button>
+      <button class="btn" data-settings="about">О приложении</button>
+    </div>
+
+    <div class="glass card settings-panel" data-settings-panel="permissions">
+      <label class="zm-toggle-row"><span class="zm-toggle-text">Управление плеером в шторке</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="settingNotifications"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+      <p class="muted">Без управления в шторке Android может остановить музыку в фоне.</p>
+      <button class="btn" id="settingPermission">Разрешения Android</button>
+    </div>
+    <div class="glass card settings-panel" data-settings-panel="visual" hidden>
+      <div class="visual-settings-grid">
+        <div class="visual-settings-column">
+          <label>Стиль интерфейса <select id="interfaceSkin" class="select"><option value="wave">Студия</option><option value="glass">Liquid Glass</option></select></label>
+          <label>Тема <select id="settingTheme" class="select"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
+          <section class="palette-box app-icons zm-settings-subsection" aria-label="Цветовая гамма"></section>
+          <section class="custom-font-box zm-settings-subsection" aria-labelledby="zm-font-heading"><h3 id="zm-font-heading" class="zm-settings-heading">Шрифт интерфейса</h3>
+            <div class="custom-font-row"><span id="customFontName" data-i18n-ignore></span><button class="btn" id="customFontPick" type="button">Загрузить шрифт</button><button class="btn" id="customFontReset" type="button" disabled>Сбросить шрифт</button></div>
+            <input id="customFontFile" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+            <p class="muted">TTF, OTF, WOFF, WOFF2 · до 12 МБ · только на этом устройстве.</p>
+            <p id="customFontStatus" class="muted" role="status" data-i18n-ignore></p>
+          </section>
+        </div>
+        <div class="visual-settings-column">
+          <label class="season-setting">Событийная тема <select class="select" id="phoneSeason"><option value="off">Выключено</option><option value="rain">Дождь</option><option value="snow">Снег</option><option value="halloween">Хэллоуин</option><option value="newyear">Новый год</option><option value="autumn">Осень</option><option value="summer">Лето</option><option value="miami">Неон-Майами</option></select></label>
+          <label class="zm-toggle-row"><span class="zm-toggle-text">Анимации</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="settingMotion"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+          <label class="zm-toggle-row"><span class="zm-toggle-text">Размытие панелей</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="settingBlur"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+          <section id="appIcons" class="app-icons zm-settings-subsection" aria-labelledby="zm-icons-heading"><h3 id="zm-icons-heading" class="zm-settings-heading">Значок в приложении</h3></section>
+          <section class="brand-box zm-settings-subsection" aria-label="Название приложения"></section>
+        </div>
+    </div>
+      </div>
+    <div class="glass card settings-panel" data-settings-panel="vocal-ai" hidden></div>
+<div class="glass card settings-panel" data-settings-panel="lang" hidden><h3>Язык интерфейса</h3><div class="lang-list"></div></div>
+    <div class="glass card settings-panel mods-box" data-settings-panel="mods" hidden></div>
+    <div class="glass card settings-panel settings-about" data-settings-panel="about" hidden>
+      <div class="about-card"><img class="app-icon-live" src="brand-icons/splash-default.png" alt=""><div><b data-appname>ZalupaMusic</b><br><span class="about-ver" data-zm-version></span><div class="donate-box"></div></div></div>
+      <section class="zm-settings-subsection" aria-labelledby="backgroundHeading">
+        <h3 id="backgroundHeading" class="zm-settings-heading">Работа в фоне</h3>
+        <label class="zm-toggle-row"><span class="zm-toggle-text">Продолжать воспроизведение в фоне</span><span class="zm-toggle-control"><input type="checkbox" role="switch" id="settingBackground"><span class="zm-toggle-track" aria-hidden="true"></span></span></label>
+        <button class="btn" id="settingBattery">Настройки батареи Android</button>
+      </section>
+    </div>
+  </section>
+  <section id="v-profile" class="view moments"><div id="socialFeed"></div></section>
+
+  <!-- Мини-плеер -->
+  <div id="mini" class="mini glass hidden">
+    <div id="miniTrack" class="mini-track">
+      <div id="miniCover" class="mcover"></div>
+      <div id="miniInfo" class="minfo"><b id="miniTitle"></b><span id="miniArtist" class="muted"></span></div>
+    </div>
+    <div class="mini-controls mini-actions">
+      <button id="mPrev" class="ctl sm mini-skip" aria-label="Предыдущий трек" hidden></button>
+      <button id="mLike" class="ctl sm mini-like" aria-label="В лайки" aria-pressed="false"></button>
+      <button id="mPlay" class="ctl sm" aria-label="Играть"></button>
+      <button id="mNext" class="ctl sm mini-skip" aria-label="Вперёд" hidden></button>
+      <button type="button" class="track-more mini-more" popovertarget="trackActions" aria-label="Меню трека"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+    </div>
+    <div class="mprog"><i id="miniBar"></i></div><div class="mobile-mini-time"><span id="miniCur">0:00</span><span id="miniDur">0:00</span></div>
+  </div>
+
+  <nav class="tabbar glass">
+    <button class="tab active" data-v="player"><svg xmlns="http://www.w3.org/2000/svg" data-i18n-ignore="" class="menu-icon-player" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.menu-icon-player .mi-play { transform-origin: 12px 12px; transform-box: view-box; }
+@keyframes menuicon-play { 0%,100%{transform:scale(1)} 40%{transform:translateX(1px) scale(1.13)} 65%{transform:scale(.97)} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-player .mi-play { animation: menuicon-play 800ms ease-in-out 1; } }
+</style>
+<path class="mi-play" d="M8 5.5v13l11-6.5L8 5.5Z"/>
+</svg>
+<i id="tiPlayer"></i><span>Плеер</span></button>
+    <button class="tab" data-v="collection"><svg xmlns="http://www.w3.org/2000/svg" data-i18n-ignore="" class="menu-icon-library" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.menu-icon-library .mi-book1 { transform-origin: 5px 19px; transform-box: view-box; }
+@keyframes menuicon-book1 { 0%,100%{transform:rotate(0)} 30%{transform:rotate(-9deg)} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-library .mi-book1 { animation: menuicon-book1 800ms ease-in-out 1; } }
+.menu-icon-library .mi-book2 { transform-origin: 10px 19px; transform-box: view-box; }
+@keyframes menuicon-book2 { 0%,100%{transform:rotate(0)} 45%{transform:rotate(-8deg)} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-library .mi-book2 { animation: menuicon-book2 800ms ease-in-out 1; } }
+.menu-icon-library .mi-book3 { transform-origin: 20px 19px; transform-box: view-box; }
+@keyframes menuicon-book3 { 0%,100%{transform:rotate(0)} 60%{transform:rotate(12deg)} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-library .mi-book3 { animation: menuicon-book3 800ms ease-in-out 1; } }
+</style>
+<path class="mi-book1" d="M5 5v14"/><path class="mi-book2" d="M10 5v14"/><path class="mi-book3" d="M15 5l5 14"/>
+</svg>
+<i id="tiLib"></i><span>Библиотека</span></button>
+
+    <button class="tab" data-v="sync"><svg xmlns="http://www.w3.org/2000/svg" data-i18n-ignore="" class="menu-icon-sync" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.menu-icon-sync .mi-arrow1 { transform-origin: 12px 8px; transform-box: view-box; }
+@keyframes menuicon-arrow1 { 0%,100%{transform:translateX(0)} 40%{transform:translateX(2px)} 70%{transform:translateX(-1px)} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-sync .mi-arrow1 { animation: menuicon-arrow1 800ms ease-in-out 1; } }
+.menu-icon-sync .mi-arrow2 { transform-origin: 12px 16px; transform-box: view-box; }
+@keyframes menuicon-arrow2 { 0%,100%{transform:translateX(0)} 40%{transform:translateX(-2px)} 70%{transform:translateX(1px)} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-sync .mi-arrow2 { animation: menuicon-arrow2 800ms ease-in-out 1; } }
+</style>
+<path class="mi-arrow1" d="M4 8h15m-4-4 4 4-4 4"/><path class="mi-arrow2" d="M20 16H5m4-4-4 4 4 4"/>
+</svg>
+<i id="tiSync"></i><span>Синхр.</span></button>
+    <button class="tab" data-v="profile"><svg xmlns="http://www.w3.org/2000/svg" data-i18n-ignore="" class="menu-icon-checkins" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<style>
+.menu-icon-checkins .mi-bubble { transform-origin: 12px 12px; transform-box: view-box; }
+@keyframes menuicon-bubble { 0%,100%{transform:scale(1)} 25%{transform:scale(1.07)} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-checkins .mi-bubble { animation: menuicon-bubble 800ms ease-in-out 1; } }
+.menu-icon-checkins .mi-tick { transform-origin: 12px 12px; transform-box: view-box; }
+@keyframes menuicon-tick { 0%{stroke-dasharray:12;stroke-dashoffset:0;opacity:1} 12%{stroke-dasharray:12;stroke-dashoffset:12;opacity:0} 25%{stroke-dasharray:12;stroke-dashoffset:12;opacity:1} 72%,100%{stroke-dasharray:12;stroke-dashoffset:0;opacity:1} }
+@media (prefers-reduced-motion: no-preference) { .menu-icon-playing .menu-icon-checkins .mi-tick { animation: menuicon-tick 800ms ease-in-out 1; } }
+</style>
+<path class="mi-bubble" d="M20 5H4v15l4-4h12V5Z"/><path class="mi-tick" d="m9 10.5 2 2 4-4"/>
+</svg>
+<i id="tiProfile"></i><span>Чек-ины</span></button>
+  </nav>
+</div>
+
+<div id="toast" class="toast"></div>
+<audio id="audio" preload="auto" playsinline></audio>
+<script src="version.js"></script>
+<script src="studio-palette.js"></script>
+<script src="music-icons.js"></script>
+<script src="i18n.js"></script>
+<script src="custom-font.js"></script>
+<script src="playback-rules.js"></script>
+<script src="recommendations.js"></script>
+<script src="daily.js"></script>
+<script src="seasons.js"></script>
+<script src="app-icons.js"></script>
+<script src="list-performance.js"></script>
+<script src="artists.js"></script>
+<script src="app-config.js"></script>
+<script src="together-core.js"></script><script src="together.js"></script><script src="likes.js"></script><script src="wave-home.js"></script><script src="mod-builtin.js"></script>
+<script src="dialogs.js"></script>
+<script src="library-actions.js"></script><script src="music-archive.js"></script><script src="analyze.js"></script><script src="vocal-ai-core.js"></script><script src="vocal-ai.js"></script>
+<script src="drag-scroll.js"></script>
+<script src="lyrics.js"></script>
+<script src="mods.js"></script>
+<script src="donate.js"></script>
+<script src="personalize.js"></script>
+<script src="search.js"></script>
+<script src="startup-track.js"></script>
+<script src="music-catalogue.js"></script>
+<script src="audio-providers.js"></script>
+<script src="online.js"></script>
+<script src="audio-lab.js"></script>
+<script src="app.js"></script>
+<script src="social.js"></script>
+<script src="themed-select.js"></script>
+<div id="trackActions" popover><button data-action="checkin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4ZM8 11l3 3 5-5"/></svg><span>Создать чек-ин</span></button><button data-action="together"><img class="studio-menu-art" src="music-icons/together-neon.png" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h3v7H3zM18 13h3v7h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Слушать вместе</span><span class="zm-feature-lock" aria-hidden="true" data-i18n-ignore>🔒</span></button><button data-action="playlist"><img class="studio-menu-art" src="music-icons/pleylisty.png" alt="" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12M3 11h12M3 16h7m8-3v8m-4-4h8"/></svg><span>Добавить в плейлист</span></button><button data-action="speed"><img class="studio-menu-art" src="music-icons/skorost.png" alt="" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0M12 13l5-5"/><circle cx="12" cy="13" r="1"/></svg><span>Скорость воспроизведения</span><small class="studio-menu-value" data-menu-value="speed">1×</small></button><button data-action="album"><img class="studio-menu-art" src="music-icons/albom.png" alt="" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5 9l2 1m10 4 2 1"/></svg><span>Перейти к альбому</span></button><button data-action="queue"><img class="studio-menu-art" src="music-icons/ochered.png" alt="" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3 6h1M3 12h1M3 18h1"/></svg><span>Открыть очередь</span></button><button data-action="lyrics"><img class="studio-menu-art" src="music-icons/tekst_pesni.png" alt="" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4zM8 8h8M8 12h6"/></svg><span>Текст песни</span></button><button data-action="repeat"><img class="studio-menu-art repeat-neon" src="music-icons/repeat-neon.png" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4M21 13v3a2 2 0 0 1-2 2H3"/><text class="studio-repeat-one" x="12" y="15" text-anchor="middle">1</text></svg><span>Повтор</span><small class="studio-menu-value" data-menu-value="repeat">Выкл.</small></button><button data-action="eq" class="studio-menu-extra"><img class="studio-menu-art" src="music-icons/ekvalayzer.png" alt="" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg><span>Эквалайзер</span></button><button data-action="share" class="studio-menu-extra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span>Поделиться треком</span></button><button data-action="onlineResults" class="online-menu-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M4 12l6-6M4 12l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Результаты YouTube</span></button></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.audio-lab{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--border,#8884);background:var(--glass,#8881);border-radius:14px;}
+.audio-lab h3,.audio-lab p{margin:0;}
+.audio-lab h3{font-size:14px;line-height:1.4;}
+.audio-lab .audio-lab-note{font-size:11px;line-height:1.55;color:inherit;opacity:.78;overflow-wrap:anywhere;}
+.audio-lab-field{display:grid;gap:6px;min-width:0;font-size:12px;}
+.audio-lab-field select{width:100%;min-width:0;}
+.audio-lab-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+.audio-lab .audio-lab-modes button{min-width:0;padding:7px 4px;font-size:11px;text-align:center;}
+.audio-lab .audio-lab-eq{text-align:center;}
+.audio-lab-canvas{display:block;width:100%;height:auto;max-height:110px;border-radius:10px;background:#151525;}
+.audio-lab-canvas[hidden]{display:none!important;}
+.online-audio-note{padding:10px;border:1px solid var(--border,#8884);border-radius:12px;}

@@ -1,0 +1,13 @@
+{
+  "appId": "com.zalupamusic.app",
+  "appName": "ZalupaMusic",
+  "webDir": "www",
+  "backgroundColor": "#0a0a0c",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

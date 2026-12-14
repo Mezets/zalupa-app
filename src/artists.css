@@ -1,0 +1,179 @@
+/* Артисты и альбомы */
+.zm-artists { --c: #ff7aa8; padding-bottom: 40px; }
+.zm-artists button { font: inherit; color: inherit; cursor: pointer; }
+.ar-title { display: flex; align-items: baseline; gap: 14px; }
+.ar-title h2 { margin: 0; }
+.ar-count { color: var(--muted); font-size: 13px; }
+.ar-tools { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 22px; align-items: center; }
+.ar-search { max-width: 280px; }
+.ar-sort { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); }
+.ar-sort button { border: 0; background: none; padding: 6px 13px; border-radius: 999px; font-size: 12.5px; color: var(--muted); }
+.ar-sort button.on { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.ar-empty { padding: 60px 0; text-align: center; color: var(--muted); }
+
+/* сетка карточек */
+.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px;  }
+.ar-card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  position: relative; display: flex; flex-direction: column; text-align: left; padding: 14px 14px 16px;
+  border-radius: 22px; border: 1px solid var(--border); background: var(--glass);
+  transition: background .2s, border-color .2s;
+  overflow: hidden;
+}
+.ar-card:hover { border-color: var(--c); background: var(--glass-strong); }
+.ar-glow { position: absolute; inset: -40% -20% auto; height: 80%; background: radial-gradient(closest-side, var(--c), transparent); opacity: .28; filter: blur(18px); transition: opacity .3s; pointer-events: none; }
+.ar-card:hover .ar-glow { opacity: .55; }
+.ar-stack { position: relative; display: block; aspect-ratio: 1; margin-bottom: 14px; }
+.ar-pic { position: absolute; inset: 0; border-radius: 16px; background: center/cover; box-shadow: 0 10px 26px rgba(0, 0, 0, .45); }
+.ar-pic.p0 { z-index: 3; }
+.ar-pic.p1 { z-index: 2; transform: translate(10px, -9px) rotate(5deg) scale(.94); filter: brightness(.75); }
+.ar-pic.p2 { z-index: 1; transform: translate(-10px, -12px) rotate(-6deg) scale(.88); filter: brightness(.6); }
+.ar-letter { display: grid; place-items: center; font-weight: 800; font-size: 54px; letter-spacing: -2px; color: #fff;
+  background: linear-gradient(135deg, hsl(var(--h) 80% 55%), hsl(calc(var(--h) + 50) 75% 38%)); text-shadow: 0 4px 18px rgba(0, 0, 0, .35); }
+.ar-name { position: relative; font-weight: 700; font-size: 16px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-meta { position: relative; color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+/* страница артиста */
+.ar-hero { position: relative; margin: -4px -4px 26px; padding: 22px 28px 30px; border-radius: 28px; overflow: hidden; border: 1px solid var(--border); isolation: isolate; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; }
+.ar-hero-bg { position: absolute; inset: -30px; background: var(--c) center/cover; filter: blur(34px) saturate(1.4); opacity: .65; z-index: -2; transform: scale(1.15); }
+.ar-hero-fade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, var(--bg) 120%), linear-gradient(90deg, rgba(0, 0, 0, .25), transparent); }
+.ar-back { align-self: flex-start; border: 1px solid var(--border); background: var(--glass); backdrop-filter: blur(10px); padding: 7px 14px; border-radius: 999px; font-size: 13px; margin-bottom: 18px; }
+.ar-back:hover { border-color: var(--accent); }
+.ar-hero-body { display: flex; gap: 26px; align-items: flex-end; flex-wrap: wrap; }
+.ar-avatar span { display: block; width: 170px; height: 170px; border-radius: 50%; background: center/cover; box-shadow: 0 0 0 4px rgba(255, 255, 255, .12), 0 20px 50px -8px var(--c); }
+.ar-avatar .ar-letter { font-size: 64px; }
+.ar-kicker { text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.ar-h1 { margin: 0; font-size: clamp(30px, 5vw, 58px); line-height: 1.02; letter-spacing: -.02em; text-shadow: 0 4px 30px rgba(0, 0, 0, .35); }
+.ar-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; color: var(--muted); font-size: 13.5px; }
+.ar-stats b { color: var(--fg); }
+.ar-stats i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); opacity: .6; }
+.ar-actions { display: flex; gap: 10px; }
+.ar-play, .ar-shuf { border: 1px solid var(--border); background: var(--glass-strong); padding: 10px 20px; border-radius: 999px; font-weight: 600; }
+.ar-play { background: var(--accent); color: var(--accent-fg); border-color: transparent; box-shadow: 0 10px 30px -8px var(--accent); }
+.ar-play:hover, .ar-shuf:hover { filter: brightness(1.1); }
+.ar-sec { margin: 28px 0; }
+.ar-sec h3 { margin: 0 0 14px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.ar-sec h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
+
+/* полка альбомов: пластинка выезжает из конверта */
+.ar-shelf { display: flex; gap: 26px; overflow-x: auto; padding: 8px 6px 20px; scroll-snap-type: x proximity;  }
+.ar-album { --rx: 0deg; --ry: 0deg; flex: 0 0 168px; scroll-snap-align: start; border: 0; background: none; text-align: left; padding: 0; }
+.ar-disc { position: relative; display: block; width: 168px; height: 168px; margin-bottom: 12px; }
+.ar-sleeve { position: absolute; inset: 0; z-index: 2; border-radius: 6px; background: center/cover; box-shadow: 0 14px 30px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .1); display: grid; place-items: center; font-size: 46px; color: #fff;
+  background-color: hsl(var(--h, 300) 60% 40%); }
+.ar-sleeve::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: linear-gradient(115deg, rgba(255, 255, 255, .22), transparent 35%, rgba(0, 0, 0, .25)); }
+.ar-vinyl { position: absolute; z-index: 1; top: 6px; left: 6px; width: 156px; height: 156px; border-radius: 50%; transform: translateX(26px);
+  background: radial-gradient(circle, var(--c) 0 16%, #111 17% 19%, transparent 20%), repeating-radial-gradient(circle, #1a1a1a 0 2px, #0b0b0b 3px 5px); box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
+.ar-an { display: block; font-weight: 650; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-am { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+/* страница альбома */
+.ar-albumpage { position: relative; isolation: isolate; }
+.ar-albumpage::before { content: ""; position: absolute; inset: -20px -20px auto; height: 360px; z-index: -1; background: radial-gradient(60% 100% at 25% 0, var(--c), transparent 70%); opacity: .38; }
+.ar-al-head { display: flex; gap: 34px; align-items: flex-end; margin: 6px 0 26px; flex-wrap: wrap; }
+.ar-al-cover { position: relative; width: 230px; height: 230px; flex: none; margin-right: 70px; }
+.ar-sleeve.big { border-radius: 10px; font-size: 80px; }
+.ar-vinyl.big { width: 220px; height: 220px; top: 5px; left: 5px; transform: translateX(62px); }
+.ar-list { display: flex; flex-direction: column; gap: 2px; }
+.ar-trk { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; padding: 10px 14px; border: 0; background: none; border-radius: 12px; text-align: left; }
+.ar-trk:hover { background: var(--glass-strong); }
+.ar-trk .n { color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
+.ar-trk .n i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--c); opacity: .8; }
+.ar-trk .pl { color: var(--muted); font-size: 12px; }
+
+/* Майами: неоновая подсветка карточек */
+body[data-season="miami"] .ar-h1 { background: linear-gradient(90deg, #ffe0a6, #ff7aa8 60%, #b78bff); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+
+@media (max-width: 640px) {
+  .ar-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ar-hero { padding: 16px; }
+  .ar-avatar span { width: 110px; height: 110px; }
+  .ar-al-cover { width: 170px; height: 170px; margin-right: 40px; }
+  .ar-vinyl.big { width: 162px; height: 162px; transform: translateX(40px); }
+}
+
+/* ===== Анимации: мягкие, без рывков ===== */
+.ar-card, .ar-album, .ar-play, .ar-shuf, .ar-back, .ar-trk { -webkit-tap-highlight-color: transparent; }
+.ar-card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1), translate .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .25s, background .25s;
+  animation: arIn .55s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 40ms) backwards;
+  will-change: transform;
+}
+.ar-card:hover { translate: 0 -5px; box-shadow: 0 22px 50px -18px var(--c), var(--shadow); }
+.ar-card:active { translate: 0 -1px; transition-duration: .1s; }
+.ar-glare { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, .2), transparent 50%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ar-card:hover .ar-glare { opacity: 1; }
+.ar-pic { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.ar-card:hover .ar-pic.p1 { transform: translate(18px, -10px) rotate(8deg) scale(.94); }
+.ar-card:hover .ar-pic.p2 { transform: translate(-18px, -14px) rotate(-9deg) scale(.88); }
+.ar-card:hover .ar-pic.p0 { transform: scale(1.03); }
+@keyframes arIn { from { opacity: 0; translate: 0 16px; } }
+
+.ar-album { transition: translate .3s cubic-bezier(.2, .8, .2, 1); }
+.ar-album:hover { translate: 0 -4px; }
+.ar-vinyl { transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+.ar-album:hover .ar-vinyl { transform: translateX(54px) rotate(160deg); }
+.ar-sleeve { transition: box-shadow .3s; }
+.ar-album:hover .ar-sleeve { box-shadow: 0 20px 36px -8px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.ar-vinyl.big { transform: none; translate: 62px 0; animation: arSpin 14s linear infinite; }
+@keyframes arSpin { to { rotate: 360deg; } }
+.ar-play, .ar-shuf, .ar-back { transition: translate .2s, filter .2s, border-color .2s, box-shadow .2s; }
+.ar-play:hover, .ar-shuf:hover { translate: 0 -2px; filter: brightness(1.08); }
+.ar-play:active, .ar-shuf:active, .ar-back:active { translate: 0 0; filter: brightness(.95); }
+.ar-hero, .ar-sec, .ar-al-head, .ar-list { animation: arFade .5s ease backwards; }
+.ar-sec:nth-of-type(2) { animation-delay: .08s; } .ar-sec:nth-of-type(3) { animation-delay: .16s; }
+@keyframes arFade { from { opacity: 0; translate: 0 10px; } }
+.ar-trk { transition: background .2s, padding-left .2s; }
+.ar-trk:hover { padding-left: 20px; }
+@media (max-width: 640px) { .ar-vinyl.big { translate: 40px 0; animation-duration: 18s; } .ar-card:hover { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ar-card, .ar-hero, .ar-sec, .ar-al-head, .ar-list, .ar-vinyl.big { animation: none; } }
+.ar-avatar .ar-letter { display: grid; place-items: center; }
+
+/* Explicit foreground outranks .zm-artists button { color:inherit }. */
+.zm-artists button.ar-play { color:var(--accent-fg); }
+
+/* Artist avatar chooser */
+.ar-avatar{position:relative;display:block;padding:0;border:0;background:none;color:inherit;cursor:pointer;flex:none;border-radius:50%}
+.ar-avatar .ar-avatar-edit{position:absolute;bottom:2px;right:2px;width:38px;height:38px;display:grid;place-items:center;background:rgba(25,27,36,.65);border:1px solid #ffffff50;box-shadow:0 3px 12px #0005;backdrop-filter:blur(16px);border-radius:50%}
+.ar-avatar-edit svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#studioActionDialog.ar-avatar-dialog{width:min(610px,calc(100vw - 24px));max-height:88dvh}
+.ar-avatar-dialog .ar-avatar-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-height:45dvh;overflow:auto;padding:3px}
+.ar-avatar-dialog .ar-avatar-choice{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:9px;background:#ffffff0e;border:1px solid #ffffff20;border-radius:14px;color:inherit;text-align:center}
+.ar-avatar-choice img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:1px solid #ffffff35}
+.ar-avatar-choice span{font-size:11px;overflow-wrap:anywhere;line-height:1.4}
+.ar-avatar-choice[aria-pressed=true]{background:#ffffff30;border-color:#ffffff60}
+.ar-avatar-status:empty{display:none}
+
+
+.ar-trk{grid-template-columns:44px minmax(0,1fr) auto;min-height:60px;gap:12px;transition:background .15s!important}
+.ar-trk:hover{padding-left:14px}.ar-track-cover{position:relative;width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:var(--glass);background-position:center;background-size:cover}.ar-track-cover img{width:100%;height:100%;object-fit:cover}.ar-track-text{min-width:0;display:grid;gap:3px}.ar-track-text small{color:var(--muted);font-size:.77em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ar-track-text .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+/* Fixed-size album cards: even a very long release title cannot stretch the shelf. */
+.ar-shelf .ar-album { flex:0 0 168px; width:168px; min-width:0; max-width:168px; }
+.ar-shelf .ar-an,.ar-shelf .ar-am { display:block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+/* Keep the album cover and long heading in the same row on desktop. */
+.ar-al-head { display:grid; grid-template-columns:300px minmax(0,1fr); align-items:end; }
+.ar-al-head > :last-child { min-width:0; }
+.ar-al-head .ar-h1 { overflow-wrap:anywhere; }
+.ar-al-head .ar-actions { flex-wrap:wrap; }
+.ar-trk.ar-trk-album { grid-template-columns:44px minmax(0,1fr) 4ch 5ch; }
+.ar-trk .ar-duration { color:var(--muted); font-size:12px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ar-trk-album .pl { text-align:right; white-space:nowrap; }
+@media (max-width:780px) { .ar-al-head { grid-template-columns:minmax(0,1fr); align-items:start; gap:20px; } }
+@media (max-width:480px) { .ar-trk.ar-trk-album { grid-template-columns:40px minmax(0,1fr) 3ch 5ch; gap:8px; padding-inline:8px; } }
+
+/* Artist credits in album and artist track lists are separate actions, not nested buttons. */
+.zm-artists .ar-trk {cursor:pointer;}
+.zm-artists .ar-track-play {display:block;width:100%;min-width:0;border:0;padding:0;background:none;text-align:start;font:inherit;line-height:inherit;}
+.zm-artists .ar-track-text small .artist-link-unit {display:inline;white-space:nowrap;}
+.zm-artists .ar-track-text small .artist-link:hover {text-decoration:underline;color:var(--fg);}
+.zm-artists .ar-track-play:focus-visible,.zm-artists .artist-link:focus-visible {outline:2px solid currentColor;outline-offset:2px;border-radius:3px;}
+/* Album glow is local to the viewed album, not the current song or a name hash. */
+.zm-artists .ar-albumpage {--c:#777985;--album-secondary:var(--c);}
+.zm-artists .ar-albumpage .ar-album-art-glow {position:absolute;z-index:-1;inset:0 0 auto;height:clamp(250px,52vh,440px);background-position:center;background-size:cover;filter:blur(42px);opacity:.28;pointer-events:none;mask-image:linear-gradient(#000 12%,transparent 100%);}
+html[data-skin] .zm-artists .ar-albumpage::before {background:radial-gradient(ellipse at 18% 18%,var(--c),transparent 72%),radial-gradient(ellipse at 75% 0,var(--album-secondary),transparent 70%);opacity:.25;}
+body:is(.no-blur,.lite) .ar-album-art-glow {display:none;}
+.zm-artists .ar-albumpage {border-radius:20px;background:color-mix(in srgb,var(--bg) 72%,transparent);}

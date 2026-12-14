@@ -1,0 +1,17 @@
+{
+  "name": "zalupamusic",
+  "version": "0.6.10",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:exe": "tauri build --no-bundle",
+    "prebuild": "node scripts/prepare-studio-font.cjs && node scripts/prepare-vocal-ai.cjs",
+    "prebuild:exe": "node scripts/prepare-studio-font.cjs && node scripts/prepare-vocal-ai.cjs",
+    "predev": "node scripts/prepare-studio-font.cjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

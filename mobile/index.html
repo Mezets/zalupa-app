@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZalupaMusic">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>ZalupaMusic</title>
+<link rel="stylesheet" href="/m.css">
+<link rel="stylesheet" href="/seasons.css">
+</head>
+<body>
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<div id="seasonLayer" aria-hidden="true" hidden><canvas></canvas></div>
+<div id="app">
+  <header class="top">
+    <h1 class="logo">Zalupa<span>Music</span></h1>
+    <div class="top-r">
+<label class="season-setting"><span class="season-caption">Тема</span> <select aria-label="Событийная тема" class="select" id="phoneSeason"><option value="off">Выключено</option><option value="halloween">Хэллоуин</option><option value="newyear">Новый год</option><option value="autumn">Осень</option><option value="summer">Лето</option></select></label>
+      <span id="dot" class="dot" title="Связь с ПК"></span>
+      <button id="syncBtn" class="icon-btn" aria-label="Обновить">⟳</button>
+      <button id="themeBtn" class="icon-btn" aria-label="Тема">◐</button>
+    </div>
+  </header>
+
+  <!-- ПЛЕЕР -->
+  <section id="v-player" class="view active">
+    <div class="carousel-wrap"><div id="carousel" class="carousel"></div></div>
+    <div class="now">
+      <h2 id="npTitle">Ничего не играет</h2>
+      <p id="npArtist" class="muted">Выбери трек в библиотеке</p>
+      <div id="npTags" class="tags"></div>
+    </div>
+    <div class="progress">
+      <span id="tCur">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
+      <span id="tDur">0:00</span>
+    </div>
+    <div class="controls">
+      <button id="bShuffle" class="ctl sm" aria-label="Перемешать">⤮</button>
+      <button id="bPrev" class="ctl" aria-label="Назад">⏮</button>
+      <button id="bPlay" class="ctl big" aria-label="Играть">▶</button>
+      <button id="bNext" class="ctl" aria-label="Вперёд">⏭</button>
+      <button id="bRepeat" class="ctl sm" aria-label="Повтор">↻</button>
+    </div>
+    <div class="source glass">
+      <div class="seg-wrap">
+        <button id="srcPl" class="seg active">Плейлист</button>
+        <button id="srcWave" class="seg">ВОЛНА</button>
+      </div>
+      <select id="plSelect" class="select"></select>
+      <div id="moods" class="moods hidden"></div>
+    </div>
+  </section>
+
+  <!-- БИБЛИОТЕКА -->
+  <section id="v-library" class="view">
+    <div class="search glass"><input id="q" placeholder="Поиск треков, артистов, тегов…" autocomplete="off" enterkeyhint="search"></div>
+    <div id="libList" class="list"></div>
+  </section>
+
+  <!-- ПЛЕЙЛИСТЫ -->
+  <section id="v-playlists" class="view">
+    <div id="plGrid" class="grid"></div>
+    <div id="plDetail" class="hidden">
+      <div class="det-head">
+        <button id="plBack" class="icon-btn" aria-label="Назад">←</button>
+        <h2 id="plTitle"></h2>
+        <button id="plPlay" class="btn">▶ Играть</button>
+      </div>
+      <div id="plList" class="list"></div>
+    </div>
+  </section>
+
+  <!-- Мини-плеер -->
+  <div id="mini" class="mini glass hidden">
+    <div id="miniCover" class="mcover"></div>
+    <div id="miniInfo" class="minfo"><b id="miniTitle"></b><span id="miniArtist" class="muted"></span></div>
+    <button id="mPlay" class="ctl sm" aria-label="Играть">▶</button>
+    <button id="mNext" class="ctl sm" aria-label="Вперёд">⏭</button>
+    <div class="mprog"><i id="miniBar"></i></div>
+  </div>
+
+  <section id="v-profile" class="view moments"></section>
+
+  <nav class="tabbar glass">
+    <button class="tab active" data-v="player"><i>♪</i><span>Плеер</span></button>
+    <button class="tab" data-v="library"><i>☰</i><span>Треки</span></button>
+    <button class="tab" data-v="playlists"><i>▦</i><span>Плейлисты</span></button>
+    <button class="tab" data-v="profile"><i>●</i><span>Профиль</span></button>
+  </nav>
+</div>
+
+<!-- экран ошибки/подключения -->
+<div id="gate" class="gate hidden">
+  <div class="glass gate-card">
+    <h2 id="gateTitle"></h2>
+    <p id="gateText" class="muted"></p>
+    <button id="gateRetry" class="btn primary">Повторить</button>
+  </div>
+</div>
+
+<audio id="audio" preload="auto" playsinline></audio>
+<script src="/moments.js"></script>
+<script src="/offline-moments.js"></script>
+<script src="/seasons.js"></script>
+<script src="/m.js"></script>
+</body>
+</html>

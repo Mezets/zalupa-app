@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="zm_widget_player_name">ZalupaMusic: Основной плеер</string><string name="zm_widget_player_desc">Обложка, лайк и управление воспроизведением</string>
+<string name="zm_widget_mini_name">ZalupaMusic: Мини-плеер</string><string name="zm_widget_mini_desc">Компактный плеер с прогрессом</string>
+<string name="zm_widget_square_name">ZalupaMusic: Компактный плеер</string><string name="zm_widget_square_desc">Обложка, пауза, лайк и следующий трек</string>
+<string name="zm_widget_wave_name">ZalupaMusic: Моя волна</string><string name="zm_widget_wave_desc">Запуск локальной Моей волны</string>
+<string name="zm_widget_quick_name">ZalupaMusic: Быстрый доступ</string><string name="zm_widget_quick_desc">Плеер, любимое, плейлисты и волна</string>
+<string name="zm_widget_actions_name">ZalupaMusic: Быстрые действия</string><string name="zm_widget_actions_desc">Быстрый доступ к разделам музыки</string>
+<string name="zm_widget_queue_name">ZalupaMusic: Трек и очередь</string><string name="zm_widget_queue_desc">Текущий трек и до пяти следующих записей</string>
+<style name="ZmWidgetText"><item name="android:fontFamily">sans-serif-medium</item><item name="android:textColor">#FFFFFFFF</item></style>
+<style name="ZmWidgetSecondary"><item name="android:fontFamily">sans-serif</item><item name="android:textColor">#DDFFFFFF</item></style>
+</resources>

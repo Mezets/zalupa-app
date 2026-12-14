@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/zmw_root" android:layout_width="match_parent" android:layout_height="match_parent">
+<FrameLayout android:id="@+id/zmw_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" android:background="@drawable/zm_widget_bg">
+<ImageView android:id="@+id/zmw_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="5dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+<ImageView android:id="@+id/zmw_art" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_logo_large" android:scaleType="fitCenter" android:contentDescription="Открыть плеер" android:layout_margin="2dp" /><ImageButton android:id="@+id/zmw_play" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_w_play" android:scaleType="fitCenter" android:contentDescription="Играть / пауза" android:background="@drawable/zm_widget_play_tile" android:padding="10dp" android:layout_margin="2dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
+<ImageButton android:id="@+id/zmw_like" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_w_heart" android:scaleType="fitCenter" android:contentDescription="Лайк" android:background="@drawable/zm_widget_control" android:padding="10dp" android:layout_margin="2dp" /><ImageButton android:id="@+id/zmw_next" android:layout_width="46dp" android:layout_height="46dp" android:src="@drawable/zm_w_next" android:scaleType="fitCenter" android:contentDescription="Следующий трек" android:background="@drawable/zm_widget_control" android:padding="10dp" android:layout_margin="2dp" />
+</LinearLayout>
+</LinearLayout>
+</FrameLayout></FrameLayout>

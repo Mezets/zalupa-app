@@ -1,0 +1,122 @@
+/* Android only, after shared styles. One scrolling viewport between header and dock. */
+html[data-zm-platform="android"] #app {
+  --mobile-gutter:clamp(10px,3.2vw,16px);
+  height:100vh;height:100dvh;min-height:0;overflow:hidden;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;
+}
+html[data-zm-platform="android"] #app>.top {flex:0 0 auto;min-width:0;padding:6px var(--mobile-gutter) 8px;gap:6px;}
+html[data-zm-platform="android"] #app>.top .logo {font-size:clamp(14px,4.2vw,20px);min-width:0;overflow:hidden;text-overflow:ellipsis;}
+html[data-zm-platform="android"] #app>.top .logo img {width:23px;height:23px;flex:none;object-fit:contain;}
+html[data-zm-platform="android"] #app>.top-r,html[data-zm-platform="android"] #app>.top .top-r {gap:5px;flex:none;}
+html[data-zm-platform="android"] #app>.top .icon-btn {width:40px;height:40px;flex:none;display:grid;place-items:center;}
+html[data-zm-platform="android"] #app>.view.active,
+html[data-zm-platform="android"] body.zm-youtube-mini #app>.view.active {
+  flex:1 1 0;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
+  padding:4px var(--mobile-gutter) 10px!important;scroll-padding-block:8px;overscroll-behavior-y:contain;
+  animation:none;transform:none;
+}
+html[data-zm-platform="android"] #app>.view.active>* {flex-shrink:0;min-width:0;max-width:100%;}
+html[data-zm-platform="android"] #app>.view.active:not(#v-player) {gap:8px;}
+html[data-zm-platform="android"] #app>.view.active:not(#v-player)>* {animation:none!important;}
+html[data-zm-platform="android"] #app>.tabbar,
+html[data-zm-platform="android"] #app>#mini {
+  position:relative;inset:auto;flex:0 0 auto;width:auto;min-width:0;margin:6px var(--mobile-gutter) 0;
+  transform:none;animation:none;
+}
+html[data-zm-platform="android"] #app>.tabbar {height:58px;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;gap:3px;}
+html[data-zm-platform="android"] #app>.tabbar .tab {font-size:clamp(9px,2.7vw,12px);white-space:nowrap;overflow:hidden;min-height:44px;}
+html[data-zm-platform="android"] #app>#mini {padding:8px 10px 24px;gap:8px;}
+html[data-zm-platform="android"] #app>#mini .mcover {width:42px;height:42px;}
+html[data-zm-platform="android"] #app>#mini .minfo b {font-size:13px;}
+html[data-zm-platform="android"] #app>#mini .minfo span {font-size:11px;}
+html[data-zm-platform="android"] #app>#mini .mini-actions {gap:6px;}
+html[data-zm-platform="android"] #app>#mini .mini-actions .ctl.sm {width:40px;height:40px;}
+html[data-zm-platform="android"] #app>#mini .mini-actions #mPlay {width:44px;height:44px;}
+html[data-zm-platform="android"] #app>#mini .mobile-mini-time {inset:auto 10px 8px;line-height:12px;}
+html[data-zm-platform="android"] #app>#mini .mprog {left:10px;right:10px;bottom:4px;height:3px;}
+html[data-zm-platform="android"] #app>#mini.online-mini-active {flex-wrap:wrap;}
+html[data-zm-platform="android"] #app>#mini.online-mini-active .online-mini-slot {height:200px;min-height:200px;width:100%;flex:0 0 100%;max-width:356px;}
+/* Local library: leave the music visible; maintenance and filters expand only on demand. */
+html[data-zm-platform="android"] #app #v-library .search {margin:0;min-height:44px;display:flex;align-items:center;padding:0 12px;}
+html[data-zm-platform="android"] #app #v-library .search input {min-height:44px;padding:8px 0;font-size:14px;}
+html[data-zm-platform="android"] #app #v-library .chips {display:flex;flex-wrap:wrap;gap:6px;margin:0;align-items:center;}
+html[data-zm-platform="android"] #app #v-library .chips .chip {flex:0 1 auto;padding:7px 9px;min-height:40px;font-size:12px;white-space:normal;}
+html[data-zm-platform="android"] #app #v-library #mAiStatus:empty {display:none;}
+html[data-zm-platform="android"] #app .mobile-library-tools {min-width:0;border:1px solid var(--zm-glass-edge,var(--border));border-radius:var(--zm-radius-card,12px);background:var(--zm-glass-fill,var(--glass));padding:0 10px;}
+html[data-zm-platform="android"] #app .mobile-library-tools>summary {display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px;list-style:none;font-size:13px;cursor:pointer;}
+html[data-zm-platform="android"] #app .mobile-library-tools>summary::-webkit-details-marker {display:none;}
+html[data-zm-platform="android"] #app .mobile-library-tools>summary::after {content:'›';font:20px/1 system-ui;transform:rotate(90deg);}
+html[data-zm-platform="android"] #app .mobile-library-tools[open]>summary::after {transform:rotate(-90deg);}
+html[data-zm-platform="android"] #app .mobile-library-tools:not([open])>*:not(summary) {display:none!important;}
+html[data-zm-platform="android"] #app .mobile-library-tools .catalog-controls {margin:0;padding:0 0 10px;}
+html[data-zm-platform="android"] #app .mobile-library-tools .catalog-order {display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:0 0 8px;}
+html[data-zm-platform="android"] #app .mobile-library-tools .catalog-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+html[data-zm-platform="android"] #app .mobile-library-tools .catalog-filters>label {min-width:0;}
+html[data-zm-platform="android"] #app .mobile-library-tools :is(select,.zm-choice-trigger) {width:100%;max-width:100%;min-width:0;}
+html[data-zm-platform="android"] #app .mobile-library-tools .catalog-clear {grid-column:1/-1;min-width:0;white-space:normal;}
+html[data-zm-platform="android"] #app .mobile-library-tools .bulkbar {margin:0 0 10px;}
+html[data-zm-platform="android"] #app :is(#v-library,#v-likes) .row[data-id]:not(.bulk-select) {display:flex;align-items:center;gap:8px;min-height:62px;padding:8px;contain-intrinsic-size:auto 62px;}
+html[data-zm-platform="android"][data-skin="wave"] #app :is(#v-library,#v-likes) .row[data-id]:has(.track-meta-edit):not(.bulk-select) {display:flex;grid-template-columns:none;gap:8px;contain-intrinsic-size:auto 62px;}
+html[data-zm-platform="android"] #app :is(#v-library,#v-likes,#v-playlists) .row .thumb {width:42px;height:42px;flex:0 0 42px;}
+html[data-zm-platform="android"] #app :is(#v-library,#v-likes,#v-playlists) .row .info {flex:1 1 0;min-width:0;}
+html[data-zm-platform="android"] #app :is(#v-library,#v-likes,#v-playlists) .row .info b {font-size:13px;line-height:1.35;}
+html[data-zm-platform="android"] #app :is(#v-library,#v-likes,#v-playlists) .row .info span {font-size:11px;line-height:1.35;}
+html[data-zm-platform="android"] #app :is(#v-library,#v-likes) .row :is(.track-meta-edit,.dlb,.zm-unlike) {flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;display:grid;place-items:center;}
+html[data-zm-platform="android"] #app :is(#v-library,#v-likes) .row.bulk-select {display:grid;grid-template-columns:20px 42px minmax(0,1fr) 40px;gap:7px;padding:8px;}
+/* Online library: one row for likes/playlists and filters. Open panel below it. */
+html[data-zm-platform="android"] #app #v-online .online-shell {gap:8px!important;align-content:start;}
+html[data-zm-platform="android"] #app #v-online #onlineAuthed {gap:10px;min-width:0;}
+html[data-zm-platform="android"] #app #v-online .online-head {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;}
+html[data-zm-platform="android"] #app #v-online .online-head h2 {font-size:clamp(16px,5vw,23px);line-height:1.3;align-self:start;overflow-wrap:normal;word-break:normal;hyphens:auto;}
+html[data-zm-platform="android"] #app #v-online .online-profile-menu {max-width:125px;min-width:0;}
+html[data-zm-platform="android"] #app #v-online #onlineIdentity {min-height:40px;max-width:125px;padding:4px 7px;align-items:center;font-size:11px;gap:5px;}
+html[data-zm-platform="android"] #app #v-online #onlineIdentity :is(img,#onlineAvatarFallback) {width:24px;height:24px;flex:none;object-fit:cover;}
+html[data-zm-platform="android"] #app #v-online .online-head:has(.online-profile-menu[open]) {grid-template-columns:minmax(0,1fr);}
+html[data-zm-platform="android"] #app #v-online .online-profile-menu[open] {justify-self:end;width:min(220px,100%);max-width:100%;}
+html[data-zm-platform="android"] #app #v-online .online-profile-pop {margin-top:5px;width:100%;max-width:100%;background:var(--zm-glass-dialog,var(--bar));}
+html[data-zm-platform="android"] #app #v-online #onlineForm {margin:0;grid-template-columns:minmax(0,1fr) 44px;gap:6px;}
+html[data-zm-platform="android"] #app #v-online #onlineForm input {min-height:44px;font-size:14px;padding:8px 10px;}
+html[data-zm-platform="android"] #app #v-online #onlineSearchButton {width:44px;height:44px;padding:0;display:grid;place-items:center;}
+html[data-zm-platform="android"] #app #v-online .online-nav-row {display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:0 8px;}
+html[data-zm-platform="android"] #app #v-online .online-nav-row>.online-library-links {grid-area:1/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start;gap:6px;z-index:1;}
+html[data-zm-platform="android"] #app #v-online .online-nav-row>.online-library-links .btn {min-width:0;min-height:44px;font-size:clamp(10px,3vw,13px);padding:5px 4px;white-space:nowrap;}
+html[data-zm-platform="android"] #app #v-online .online-nav-row>.online-filter-menu {grid-area:1/1/2/-1;position:relative;width:100%;max-width:100%;pointer-events:none;z-index:0;}
+html[data-zm-platform="android"] #app #v-online .online-nav-row>.online-filter-menu summary {margin-left:auto;width:44px;height:44px;min-height:44px;pointer-events:auto;display:grid;place-items:center;}
+html[data-zm-platform="android"] #app #v-online .online-filter-body {position:static;width:100%;max-width:100%;margin-top:8px;pointer-events:auto;padding:10px;gap:10px;box-shadow:none;}
+html[data-zm-platform="android"] #app #v-online .online-wave-actions {grid-column:1/-1;justify-self:start;margin:0;}
+html[data-zm-platform="android"] #app #v-online .online-wave-actions:has(>button:not([hidden])) {margin-top:6px;}
+html[data-zm-platform="android"] #app #v-online .online-wave-actions:not(:has(>button:not([hidden]))) {display:none;}
+html[data-zm-platform="android"] #app #v-online .online-filter-body .online-discovery-tabs>.btn {display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px;min-height:44px;padding:5px;}
+html[data-zm-platform="android"] #app #v-online .online-filter-body .online-discovery-tabs>.btn:last-child {grid-column:1/-1;}
+html[data-zm-platform="android"] #app #v-online .online-filter-body .online-catalogue-filters>.btn {min-height:44px;white-space:normal;overflow-wrap:normal;font-size:11px;}
+html[data-zm-platform="android"] #app #v-online .online-filter-body .online-external-link {justify-content:center;gap:6px;}
+html[data-zm-platform="android"] #app #v-online :is(.online-has-icon,.online-icon-button,#onlineSearchButton)>svg {width:17px;height:17px;flex:none;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;}
+html[data-zm-platform="android"] #app #v-online :is(.online-has-icon,.online-icon-button,#onlineSearchButton)>svg :is(path,circle,rect) {fill:none!important;stroke:currentColor!important;}
+html[data-zm-platform="android"] #app #v-online .online-empty-hint {padding:12px 4px;line-height:1.5;}
+html[data-zm-platform="android"] #app #v-online .online-search-hero {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px;}
+html[data-zm-platform="android"] #app #v-online .online-search-profile {min-width:0;gap:10px;padding:10px;}
+html[data-zm-platform="android"] #app #v-online .online-search-picks {padding:8px;}
+html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video) {grid-template-columns:44px minmax(0,1fr) 32px 86px;gap:5px;min-height:64px;padding:6px 2px;}
+html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video) .online-actions {grid-column:4;display:flex;flex-wrap:nowrap;gap:4px;}
+html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video) .online-icon-button {width:40px;min-width:40px;height:44px;min-height:44px;}
+html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video) .online-info strong {font-size:12px;}
+html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video) .online-info small {font-size:11px;}
+html[data-zm-platform="android"] #app #v-online .online-duration {font-size:10px;white-space:nowrap;}
+html[data-zm-platform="android"] #app #v-online .online-account-row:not(.online-library-video) {grid-template-columns:minmax(0,1fr) auto;}
+html[data-zm-platform="android"] #app #v-online .online-account-row:not(.online-library-video) strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html[data-zm-platform="android"] #app #v-online .online-discovery-row {min-width:0;max-width:100%;}
+/* Shared settings, dialogs and secondary screens keep their native content. */
+html[data-zm-platform="android"] #app :is(#v-settings,#v-sync,#v-profile,#v-artists,#v-playlists,#v-collection) :is(.card,.settings-panel,.checkin-account,.feed-composer) {min-width:0;max-width:100%;}
+html[data-zm-platform="android"] #app #v-settings .settings-nav {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+html[data-zm-platform="android"] #app #v-settings .settings-nav .btn {font-size:11px;line-height:1.25;padding:6px 4px;}
+html[data-zm-platform="android"] #app :is(#v-sync,#v-settings) :is(.input,.select,.zm-choice-trigger,textarea) {min-width:0;max-width:100%;}
+@media(max-width:350px){
+  html[data-zm-platform="android"] #app>.top .logo img {width:20px;height:20px;}
+  html[data-zm-platform="android"] #app>.top .icon-btn {width:36px;height:36px;}
+  html[data-zm-platform="android"] #app #v-online .online-head {grid-template-columns:minmax(0,1fr);}
+  html[data-zm-platform="android"] #app #v-online .online-profile-menu {justify-self:end;}
+  html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video) {grid-template-columns:38px minmax(0,1fr) 29px 80px;gap:4px;}
+  html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video)>img {width:38px;height:38px;}
+  html[data-zm-platform="android"] #app #v-online :is(.online-result,.online-library-video) .online-icon-button {width:38px;min-width:38px;}
+}

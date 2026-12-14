@@ -1,0 +1,97 @@
+/* Explicit profile image dimensions outside posts, where generic media rules otherwise apply. */
+#socialFeed .checkin-person-link { display:flex; align-items:center; gap:12px; min-width:0; max-width:100%; color:var(--fg); }
+#socialFeed .checkin-person-link > .checkin-avatar { display:grid; place-items:center; inline-size:36px; block-size:36px; max-inline-size:36px; max-block-size:36px; flex:0 0 36px; margin:0; border-radius:50%; object-fit:cover; background:var(--glass); color:var(--fg); overflow:hidden; }
+#socialFeed .checkin-comment-row .checkin-person-link > .checkin-avatar { inline-size:26px; block-size:26px; max-inline-size:26px; max-block-size:26px; flex-basis:26px; }
+#socialFeed .checkin-connections { width:min(440px,calc(100% - 24px)); padding:clamp(14px,4vw,20px); color:var(--fg); background:color-mix(in srgb,var(--bg) 94%,var(--accent) 6%); }
+#socialFeed .checkin-connections .account-dialog-head { margin:0 0 16px; gap:12px; background:transparent; }
+#socialFeed .checkin-connections-list { display:flex; flex-direction:column; gap:8px; max-height:min(56dvh,460px); overflow:auto; overscroll-behavior:contain; padding:3px; }
+#socialFeed .checkin-connections-list .checkin-person-link { width:100%; flex:none; min-height:64px; padding:10px 12px; border:1px solid var(--border); border-radius:14px; background:var(--glass); color:var(--fg); }
+#socialFeed .checkin-connections-list .checkin-person-link > .checkin-avatar { inline-size:44px; block-size:44px; max-inline-size:44px; max-block-size:44px; flex-basis:44px; }
+#socialFeed .checkin-connections-list .checkin-person-link > strong { flex:1; min-width:0; overflow-wrap:anywhere; }
+#socialFeed .checkin-connections-list .checkin-person-link::after { content:'›'; flex:none; color:var(--muted); font-size:22px; line-height:1; }
+#socialFeed .checkin-connections [role=status]:empty { display:none; }
+#socialFeed .checkin-connections [hidden] { display:none!important; }
+#socialFeed .checkin-profile-stats .checkin-stat { color:var(--fg); }
+#socialFeed .checkin-profile-stats .checkin-stat strong { color:var(--fg); }
+#socialFeed .checkin-visibility { color:var(--fg); margin-block:14px; }
+#socialFeed .checkin-publications-head { margin-block:14px 12px; gap:10px; }
+#socialFeed .checkin-connections .checkin-person-link:focus-visible { outline-offset:0; }
+/* Same surface/foreground pair in light and dark themes. */
+select,select.select,select.input { color:var(--fg); color-scheme:dark; }
+html[data-theme=light] select { color-scheme:light; }
+select option,select.select option,select.input option,select optgroup { background:var(--bg); color:var(--fg); }
+.zm-choice-dialog { position:fixed; inset:0; margin:auto; box-sizing:border-box; width:min(420px,calc(100% - 28px)); max-height:calc(100dvh - 40px); overflow:hidden; border:1px solid var(--border); border-radius:22px; padding:12px; background:color-mix(in srgb,var(--bg) 94%,var(--accent) 6%); color:var(--fg); font:inherit; box-shadow:0 20px 60px #0005; }
+.zm-choice-dialog::backdrop { background:#0008; }
+.zm-choice-dialog[open] { animation:zmChoiceIn .28s cubic-bezier(.22,.75,.25,1) both; }
+@keyframes zmChoiceIn { from {opacity:0;transform:translateY(12px) scale(.98)} to {opacity:1;transform:none} }
+.zm-choice-list { display:grid; gap:6px; overflow:auto; max-height:min(58dvh,440px); overscroll-behavior:contain; padding:3px; }
+.zm-choice-option { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:46px; padding:10px 13px; text-align:start; border-radius:12px; border:1px solid transparent; background:var(--glass); color:var(--fg); font:inherit; cursor:pointer; }
+.zm-choice-option span:first-child { min-width:0; overflow-wrap:anywhere; }
+.zm-choice-option[aria-selected=true] { border-color:var(--accent); background:color-mix(in srgb,var(--bg) 85%,var(--accent) 15%); color:var(--fg); }
+.zm-choice-mark { flex:none; font-weight:700; color:var(--fg); }
+.zm-choice-option:disabled { opacity:.5; cursor:default; }
+.zm-choice-option:focus-visible { outline:2px solid var(--fg); outline-offset:-2px; }
+@media(prefers-reduced-motion:reduce){.zm-choice-dialog[open]{animation:none}}
+
+/* Desktop selects use a true anchored, theme-aware dropdown. */
+.zm-choice-dialog.zm-choice-anchored { inset:auto; margin:0; padding:8px; border-radius:14px; }
+.zm-choice-dialog.zm-choice-anchored::backdrop { background:transparent; }
+.zm-choice-dialog.zm-choice-anchored .zm-choice-option { min-height:36px; padding:7px 10px; }
+.zm-choice-dialog.zm-choice-anchored[open] { animation:zmDropdownIn .23s cubic-bezier(.22,.75,.25,1) both; }
+@keyframes zmDropdownIn { from {opacity:0;transform:translateY(-5px)} to {opacity:1;transform:none} }
+@media(prefers-reduced-motion:reduce){.zm-choice-dialog.zm-choice-anchored[open]{animation:none}}
+
+/* Android: one shared select controller, always presented as a bottom sheet. */
+html[data-zm-platform=android] .zm-choice-dialog.zm-choice-bottom {
+  inset:auto 0 0; margin:0; width:100%; max-width:none; box-sizing:border-box;
+  max-height:calc(100vh - 16px - env(safe-area-inset-top,0px));
+  max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px));
+  padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px));
+  display:flex; flex-direction:column; gap:8px; overflow:hidden;
+  border:1px solid var(--border); border-bottom:0; border-radius:26px 26px 0 0;
+  color:var(--fg); background:var(--bg); box-shadow:0 -16px 42px #0005;
+}
+html[data-zm-platform=android] .zm-choice-dialog.zm-choice-bottom:not([open]) { display:none; }
+html[data-zm-platform=android] .zm-choice-dialog.zm-choice-bottom[open] { animation:zmChoiceSheetIn .3s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes zmChoiceSheetIn { from {opacity:0;transform:translateY(100%)} to {opacity:1;transform:none} }
+.zm-choice-bottom .zm-choice-grip { flex:none; width:38px; height:4px; background:currentColor; opacity:.35; border-radius:4px; margin:2px auto 4px; }
+.zm-choice-bottom .zm-choice-title { flex:none; color:var(--muted); font-size:13px; text-align:center; overflow-wrap:anywhere; padding:0 12px; }
+.zm-choice-bottom .zm-choice-list { flex:0 1 auto; min-height:0; max-height:60vh; max-height:60dvh; gap:4px; padding:3px; }
+.zm-choice-bottom .zm-choice-option { min-height:48px; background:transparent; border:0; border-radius:14px; padding:14px; }
+.zm-choice-bottom .zm-choice-option[aria-selected=true] { color:var(--fg); background:var(--glass2,var(--glass)); font-weight:600; }
+@media(prefers-reduced-motion:reduce){html[data-zm-platform=android] .zm-choice-dialog.zm-choice-bottom[open]{animation:none}}
+html[data-zm-platform=android] .no-motion .zm-choice-dialog.zm-choice-bottom[open],html[data-zm-platform=android].no-motion .zm-choice-dialog.zm-choice-bottom[open]{animation:none}
+html[data-zm-platform=android] body.lite .zm-choice-dialog.zm-choice-bottom[open]{animation:none}
+
+/* A single shared indicator: never draw a native arrow over our SVG.
+   Keep native multi-select/listbox controls and explicitly native pickers intact. */
+html body select:is(.select,.input):not([multiple]):not([size]):not([data-native]),
+html body select:is(.select,.input)[size="1"]:not([multiple]):not([data-native]) {
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;min-width:0;max-width:100%;
+  padding-inline-end:34px!important;white-space:nowrap;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9b9c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-size:12px 8px!important;background-position:right 12px center!important;
+}
+html[data-theme="light"] body select:is(.select,.input):not([multiple]):not([data-native]) {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23585d68' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+}
+html[data-zm-platform="android"][data-skin="wave"] body #app select:is(.select,.input):not([multiple]):not([data-native]) {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9b9c6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-size:12px 8px!important;background-position:right 12px center!important;background-repeat:no-repeat!important;
+  background-color:rgba(128,128,128,.10)!important;
+}
+html[data-skin="wave"] body select:is(.select,.input):not([multiple]):not([data-native]) {background-color:rgba(128,128,128,.10)!important;}
+html body select:is(.select,.input):focus-visible {outline:2px solid currentColor!important;outline-offset:2px;}
+.zm-choice-list {min-width:0;box-sizing:border-box;}
+.zm-choice-search {
+  box-sizing:border-box;
+  flex:none;
+  width:100%;
+  min-height:42px;
+  margin-bottom:6px;
+  color:inherit;
+}
+.zm-choice-list .zm-choice-option[hidden] { display:none; }
+.zm-choice-empty { padding:8px; margin:0; font-size:.9em; }
+.zm-choice-empty:empty { display:none; }
+.zm-choice-option {box-sizing:border-box;min-width:0;}

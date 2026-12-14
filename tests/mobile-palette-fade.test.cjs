@@ -1,0 +1,18 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {createController,createMobileBackdrop}=require('../src/studio-palette.js');
+const p=(a,b,c)=>({primary:[a,b,c],secondary:[a,b,c]});
+function fixture(){
+ const animations=[],idle=[],images=[],values=new Map();let reduced=false,active,reads=0;
+ function element(){const classes=new Set();return {style:{setProperty(k,v){this[k]=v;}},children:[],classList:{add:k=>classes.add(k),remove:k=>classes.delete(k),contains:k=>classes.has(k)},appendChild(n){this.children.push(n);},animate(frames,options){const a={frames,options,cancel(){},finish(){this.onfinish?.();}};animations.push(a);return a;}};}
+ const host=element(),doc={documentElement:{dataset:{theme:'dark',zmPlatform:'android'},style:{setProperty:(k,v)=>values.set(k,v),removeProperty:k=>values.delete(k)}},body:element(),querySelector:()=>host,defaultView:{requestIdleCallback:f=>idle.push(f),matchMedia:()=>({matches:reduced})},createElement(tag){return tag==='canvas'?{getContext:()=>({drawImage:img=>active=img,getImageData:()=>{reads++;return {data:active.pixels};}})}:element();}};
+ class Img{constructor(){images.push(this);}}
+ const load=(i,arr)=>{images[i].pixels=Uint8Array.from([...arr,255]);images[i].onload();};
+ return {host,doc,animations,idle,images,values,Img,load,reads:()=>reads,reduce:()=>{reduced=true;},flush:()=>{while(idle.length)idle.shift()();}};
+}
+test('mobile keeps two layers and fades opacity only, preserving old layer until finish',()=>{const f=fixture(),bg=createMobileBackdrop(f.doc);bg.submit(p(240,10,10));assert.equal(f.host.children.length,2);assert.equal(f.host.children[0].hidden,false);assert.equal(f.host.children[1].hidden,false);assert.deepEqual(f.animations[0].frames,[{opacity:0},{opacity:1}]);f.animations[0].finish();assert.equal(f.host.children[0].hidden,true);assert.equal(f.host.children[1].style.opacity,'1');});
+test('rapid swipes keep only the latest palette and never allocate extra layers',()=>{const f=fixture(),bg=createMobileBackdrop(f.doc);bg.submit(p(255,0,0));bg.submit(p(0,255,0));bg.submit(p(0,0,255));assert.equal(f.animations.length,1);f.animations[0].finish();assert.equal(f.animations.length,2);f.animations[1].finish();assert.equal(f.host.children.length,2);assert.equal(f.host.children[0].style['--mobile-cover-a'],'0 0 255');});
+test('reduced motion swaps without animations',()=>{const f=fixture();f.reduce();const bg=createMobileBackdrop(f.doc);bg.submit(p(255,255,255));assert.equal(f.animations.length,0);assert.equal(f.host.children[1].hidden,false);assert.equal(f.host.children[0].hidden,true);});
+test('mobile pixel reads defer, cache by revision and ignore stale cover callbacks',()=>{const f=fixture(),c=createController(f.doc,f.Img);c.update('a','1');f.load(0,[255,0,0]);assert.equal(f.reads(),0);c.update('b','1');f.load(1,[0,0,255]);f.flush();assert.equal(f.reads(),1);assert.equal(f.values.get('--cover-primary'),'0 0 255');c.update('a','1');f.load(2,[255,0,0]);f.flush();assert.equal(f.reads(),2);c.update('b','1');f.flush();assert.equal(f.reads(),2);assert.equal(f.images.length,3);c.update('b','2');assert.equal(f.images.length,4);});
+test('Android only disables root color interpolation and keeps fixed palette variables',()=>{const css=fs.readFileSync(require('node:path').join(__dirname,'../src/polish.css'),'utf8');assert.match(css,/html\[data-zm-platform="android"\]\[data-skin="wave"\] \{transition:none!important;\}/);assert.match(css,/\.mobile-palette-layer\[hidden\]\{display:none!important;\}/);assert.match(css,/rgb\(var\(--mobile-cover-a,/);assert.match(css,/mobile-palette-fading \.mobile-palette-layer i \{\s*animation-play-state:paused!important/);});

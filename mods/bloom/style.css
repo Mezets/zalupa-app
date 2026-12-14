@@ -1,0 +1,71 @@
+/* Bloom: розовая тема на глубоком тёмно-сливовом фоне. Всё завязано на --accent, плюс градиенты, свечение и лепестки. */
+body.mod-bloom {
+  --accent: #ff6fa5;
+  --accent-fg: #2a0716;
+  --glow: #ff6fa599;
+  --border: rgba(255, 150, 190, .22);
+  --bloom-a: #ff8fbc;
+  --bloom-b: #e6399b;
+  --bloom-c: #a8208a;
+}
+html:not([data-theme="light"]) body.mod-bloom {
+  --bg: #0d0710;
+  --glass: rgba(255, 120, 170, .07);
+  --glass-strong: rgba(255, 120, 170, .14);
+  --glass2: rgba(255, 120, 170, .12);
+  --glass-solid: rgba(24, 11, 22, .95);
+  --bar: rgba(20, 9, 18, .84);
+  --muted: #b59aaa;
+}
+html[data-theme="light"] body.mod-bloom {
+  --bg: #fff4f8;
+  --accent: #e0447f;
+  --accent-fg: #fff;
+  --border: rgba(224, 68, 127, .22);
+  --glass-strong: rgba(224, 68, 127, .12);
+}
+
+/* кнопки: градиент и мягкое свечение */
+body.mod-bloom .btn.primary, body.mod-bloom .chip.active, body.mod-bloom .seg.active, body.mod-bloom .tag.sel {
+  background: linear-gradient(135deg, var(--bloom-a), var(--bloom-b) 60%, var(--bloom-c));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 8px 24px -8px #ff3c8caa, inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+body.mod-bloom .btn { border-radius: 999px; }
+body.mod-bloom .btn:not(.primary):hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, 0 6px 18px -8px var(--glow); }
+body.mod-bloom .btn:active { transform: scale(.95); }
+
+/* кнопка play: лепестковый градиент и «дыхание» */
+body.mod-bloom .ctl.big, body.mod-bloom .mctl #mPlay {
+  background: radial-gradient(circle at 32% 28%, #ffc2da, var(--bloom-b) 62%, var(--bloom-c));
+  color: #fff; box-shadow: 0 10px 34px -8px #ff3c8c, inset 0 2px 3px rgba(255, 255, 255, .4);
+  animation: bloomBreath 3.6s ease-in-out infinite;
+}
+body.mod-bloom .ctl.on { background: linear-gradient(135deg, var(--bloom-a), var(--bloom-b)); color: #fff; box-shadow: 0 6px 18px -6px #ff3c8c; }
+@keyframes bloomBreath { 0%, 100% { box-shadow: 0 10px 34px -8px #ff3c8c, inset 0 2px 3px rgba(255, 255, 255, .4); } 50% { box-shadow: 0 12px 46px -4px #ff5aa5, inset 0 2px 3px rgba(255, 255, 255, .5); } }
+
+/* ползунки и полоса прогресса */
+body.mod-bloom:not(:has(#v-player)) #seek, body.mod-bloom .vol, body.mod-bloom #vol {
+  background: linear-gradient(to right, var(--bloom-c), var(--bloom-b) calc(var(--p, 0%) * .6), var(--bloom-a) var(--p, 0%), var(--glass-strong) var(--p, 0%));
+}
+body.mod-bloom #v-player #seek::-webkit-slider-runnable-track { background:linear-gradient(to right,var(--bloom-c),var(--bloom-b) calc(var(--p,0%) * .6),var(--bloom-a) var(--p,0%),var(--glass2) var(--p,0%)); }
+body.mod-bloom input[type=range]::-webkit-slider-thumb { background: #fff; box-shadow: 0 0 0 3px var(--accent), 0 0 14px var(--glow); }
+body.mod-bloom input[type=checkbox] { accent-color: #ff6fa5; }
+
+/* карточки и навигация */
+body.mod-bloom .glass { border-color: var(--border); }
+html:not([data-theme="light"]) body.mod-bloom .view .glass, html:not([data-theme="light"]) body.mod-bloom .sidebar.glass {
+  background-image: linear-gradient(160deg, rgba(255, 120, 170, .08), rgba(168, 32, 138, .03) 55%, transparent);
+}
+body.mod-bloom .nav.active { background: linear-gradient(90deg, rgba(255, 111, 165, .22), transparent); box-shadow: inset 0 0 0 1px var(--border); }
+body.mod-bloom .nav.active::before { background: linear-gradient(var(--bloom-a), var(--bloom-b)); box-shadow: 0 0 12px var(--glow); }
+body.mod-bloom .tab.active { background: linear-gradient(135deg, rgba(255, 111, 165, .28), rgba(168, 32, 138, .22)); color: #fff; }
+body.mod-bloom .track.playing { box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 22px -8px var(--glow); }
+body.mod-bloom .mod-card.on, body.mod-bloom .pal-sw.on { border-color: var(--accent); }
+body.mod-bloom ::-webkit-scrollbar-thumb { background: linear-gradient(var(--bloom-b), var(--bloom-c)); }
+body.mod-bloom h1, body.mod-bloom h2 { text-shadow: 0 0 28px rgba(255, 111, 165, .35); }
+body.mod-bloom ::selection { background: #ff6fa5; color: #2a0716; }
+
+body.mod-bloom #splash { background: #07040a; }
+body.mod-bloom .bloom-rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+body.lite .bloom-rain { display: none; }

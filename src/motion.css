@@ -1,0 +1,118 @@
+/* Shared Windows / Android motion. Animate only bounded UI, not library rows. */
+:root { --zm-motion-fast: 140ms; --zm-motion-enter: 210ms; --zm-motion-ease: cubic-bezier(.2,.72,.24,1); }
+@keyframes zm-screen-in { from { opacity: .55; } to { opacity: 1; } }
+@keyframes zm-panel-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@keyframes zm-dialog-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes zm-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zm-sync-packet { 0% { transform: translateX(-8%); opacity: 0; } 12%,85% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+@keyframes zm-sync-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+/* One fade on navigation, no transforms on ancestors of fixed dialogs. */
+body:not(.lite):not(.no-motion) .view.active { animation: zm-screen-in var(--zm-motion-fast) ease-out; }
+body:not(.lite):not(.no-motion) .view.active > * { animation: none; }
+/* Preserve the previous library optimization. Never animate individual cards. */
+body.zm-browse:not(.lite):not(.no-motion) .view.active { animation:none; }
+body.zm-browse:not(.lite) .view.active > *, body.zm-browse:not(.lite) :is(.track,.row[data-id],.ar-card,.plcard) { animation: none; }
+/* A settings subsection gets an entrance even when the main tab stays open. */
+body:not(.lite):not(.no-motion) :is(#view-settings,#v-settings).active [data-settings-panel]:not([hidden]) { animation: zm-panel-in var(--zm-motion-enter) var(--zm-motion-ease); }
+/* Animate only the content of a small disclosure, never its layout/height. */
+body:not(.lite):not(.no-motion) :is(#view-phone,#v-sync,#view-settings,#v-settings,#socialFeed) details[open] > :not(summary) { animation: zm-panel-in var(--zm-motion-enter) var(--zm-motion-ease); }
+body:not(.lite):not(.no-motion) #socialFeed .account-name-form:not([hidden]),
+body:not(.lite):not(.no-motion) :is(#phoneSyncProgress,#syncBox,#syncErr,#syncBanner):not([hidden]):not(.hidden) { animation: zm-panel-in var(--zm-motion-enter) var(--zm-motion-ease); }
+/* Modal entrances and native backdrop fades. Native dismiss remains immediate. */
+body:not(.lite):not(.no-motion) #socialFeed .account-dialog[open],
+body:not(.lite):not(.no-motion) .zm-confirm-dialog[open],
+body:not(.lite):not(.no-motion) .overlay:not(.hidden) > .card { animation: zm-dialog-in 220ms var(--zm-motion-ease); }
+body:not(.lite):not(.no-motion) :is(.account-dialog,.zm-confirm-dialog)[open]::backdrop,
+body:not(.lite):not(.no-motion) .overlay:not(.hidden) { animation: zm-backdrop-in 150ms ease-out; }
+#socialFeed .account-dialog::backdrop, .zm-confirm-dialog::backdrop, .overlay { backdrop-filter:none; -webkit-backdrop-filter:none; }
+.sheet, .zsel { transition: opacity 160ms ease-out; }
+.sheet-box, .zsel-box { transition: transform 230ms var(--zm-motion-ease); }
+/* Button press response without animating filters or shadows. */
+:is(.btn,.nav,.tab,.chip,.icon-btn,.ctl,.account-gear,.account-avatar-button,.account-name-button,.zm-confirm-actions button) { transition: scale var(--zm-motion-fast) var(--zm-motion-ease), opacity var(--zm-motion-fast) ease-out, background-color var(--zm-motion-fast), color var(--zm-motion-fast), border-color var(--zm-motion-fast); }
+:is(.account-gear,.account-avatar-button,.account-name-button,.zm-confirm-actions button):active:not(:disabled) { scale:.96; }
+:is(.btn,.chip):hover { filter:none; translate:none; }
+:is(.btn,.icon-btn,.account-gear,.account-avatar-button,.account-name-button,.zm-confirm-actions button):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+/* Packets move on compositor using a lane-width element. Three, not five. */
+.flow .lane i { left:0; width:100%; height:10px; margin-top:-5px; background:none; border-radius:0; pointer-events:none; }
+.flow .lane i::before { content:""; position:absolute; inset:0 auto 0 0; width:10px; border-radius:3px; background:var(--accent); }
+.flow.run .lane i { animation: zm-sync-packet 1.65s linear infinite; }
+.flow.run .lane i:nth-child(2) { animation-delay:-.55s; }
+.flow.run .lane i:nth-child(3) { animation-delay:-1.1s; }
+.flow.run .lane i:nth-child(n+4) { animation:none; opacity:0; }
+.flow.run .node.phone { animation: zm-sync-pulse 1.5s ease-in-out infinite; }
+.flow .node { transition: transform var(--zm-motion-fast); }
+/* Mobile progress is a bounded transform, driven only by real counters. */
+#syncBar,#bannerBar { width:100%; transform:scaleX(var(--zm-sync-fraction,0)); transform-origin:left center; transition:transform 220ms var(--zm-motion-ease); animation:none; background-image:none; }
+.phone-sync-progress progress::-webkit-progress-value { transition:none; }
+/* Keep the existing reduced-motion and light mode preferences authoritative. */
+body:is(.no-motion,.lite) :is(.view.active,[data-settings-panel],details[open] > :not(summary),.account-name-form,.checkin-account,.account-dialog,.zm-confirm-dialog,.overlay,.overlay > .card,.flow .lane i,.flow .node.phone,#syncBox,#syncBanner,#syncErr,#phoneSyncProgress) { animation:none !important; }
+body:is(.no-motion,.lite) :is(.sheet,.sheet-box,.zsel,.zsel-box,#syncBar,#bannerBar,.btn,.nav,.tab,.chip,.icon-btn,.ctl,.account-gear,.account-avatar-button,.account-name-button,.zm-confirm-actions button) { transition:none !important; }
+body:is(.no-motion,.lite) .flow.run .lane i { opacity:0; }
+@media (prefers-reduced-motion:reduce) {
+  .flow.run .lane i { opacity:0; }
+  #syncBar,#bannerBar,.sheet,.sheet-box,.zsel,.zsel-box { transition:none !important; }
+}
+
+/* Keep the brand mark within its own bounds and render settings as a vector icon. */
+#app .top .logo { display:flex; align-items:center; gap:0; flex:1 1 auto; min-width:0; overflow:hidden; white-space:nowrap; }
+#app .top .logo .app-icon-live { display:block; flex:none; width:clamp(20px,5.6vw,27px); height:clamp(20px,5.6vw,27px); object-fit:contain; margin-inline-end:6px; border-radius:5px; }
+#app .top-r { flex:none; }
+#app .top-r .icon-btn { color:var(--fg); padding:0; }
+#app .top-r .icon-btn svg { display:block; width:19px; height:19px; }
+.window-mark.app-icon-live { display:block; flex:none; object-fit:contain; background:transparent; }
+.sp-mark img, #appIcons .btn img { object-fit:contain; }
+@media (max-width:340px) { #app .top .logo .app-icon-live { margin-inline-end:4px; width:20px; height:20px; } }
+/* Status banners use the current palette, not the inverted accent as a black slab. */
+#syncBanner { margin:4px 16px 8px; padding:10px 12px; border-radius:15px; border:1px solid var(--border); background:var(--bg); background:color-mix(in srgb,var(--bg) 88%,var(--accent) 12%); color:var(--fg); font-size:12px; line-height:1.4; overflow-wrap:anywhere; gap:8px; }
+#syncBanner .bar { height:5px; background:var(--glass2,var(--glass-strong)); }
+#syncBanner .bar i,#syncBox .bar i { background-color:var(--accent); }
+#app .toast, body > .toast { width:max-content; max-width:min(86vw,440px); background:var(--bg); background:color-mix(in srgb,var(--bg) 88%,var(--accent) 12%); color:var(--fg); border:1px solid var(--border); box-shadow:0 6px 22px #0003; border-radius:18px; overflow-wrap:anywhere; transition:opacity 180ms ease-out,transform 200ms var(--zm-motion-ease); }
+.rc-banner { color:var(--fg); background:var(--bg); background:color-mix(in srgb,var(--bg) 86%,var(--accent) 14%); border:1px solid var(--border); box-shadow:0 10px 28px #0003; transform:translateY(12px); transition:opacity 180ms ease-out,transform 220ms var(--zm-motion-ease); }
+.rc-banner.on { transform:none; }
+.rc-banner .btn.primary { color:var(--accent-fg); background:var(--accent); }
+.rc-banner-x { color:var(--fg); }
+.rc-banner-ico { width:38px;height:38px;flex:none;display:grid;place-items:center; background:var(--glass); border-radius:12px; }
+.rc-banner-ico svg { width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+body:is(.no-motion,.lite) :is(.toast,.rc-banner) { transition:none !important; }
+@media(prefers-reduced-motion:reduce) {
+  body :is(.view.active,.view.active > *,[data-settings-panel],details[open] > :not(summary),.account-name-form,.account-dialog,.zm-confirm-dialog,.overlay,.overlay > .card,.flow .lane i,.flow .node.phone,#syncBox,#syncBanner,#syncErr,#phoneSyncProgress) { animation:none !important; }
+  body :is(.account-dialog,.zm-confirm-dialog)[open]::backdrop { animation:none !important; }
+  body :is(.toast,.rc-banner,.btn,.nav,.tab,.chip,.icon-btn,.ctl,.account-gear,.account-avatar-button,.account-name-button,.zm-confirm-actions button) { transition:none !important; }
+}
+.about-card > img.app-icon-live { flex:none; object-fit:contain; }
+
+/* Longer, perceptible but bounded transitions. Keep large list DOM static. */
+:root { --zm-motion-fast: 230ms; --zm-motion-enter: 340ms; --zm-motion-ease: cubic-bezier(.22,.75,.22,1); }
+@keyframes zm-screen-in { from { opacity:.63; } to {opacity:1;} }
+@keyframes zm-panel-in { from {opacity:0;transform:translateY(10px);} to {opacity:1;transform:none;} }
+@keyframes zm-dialog-in { from {opacity:0;transform:translateY(16px) scale(.975);} to {opacity:1;transform:none;} }
+@keyframes zm-heading-in {from {opacity:0; transform:translateY(5px);} to {opacity:1;transform:none;} }
+body:not(.lite):not(.no-motion) .view.active {animation:zm-screen-in 290ms ease-out;}
+body.zm-browse:not(.lite):not(.no-motion) .view.active {animation:none;}
+body:not(.lite):not(.no-motion) .view.active > :is(h1,h2,.settings-nav) {animation:zm-heading-in 320ms var(--zm-motion-ease);}
+body:not(.lite):not(.no-motion) :is(.account-dialog,.zm-confirm-dialog)[open],body:not(.lite):not(.no-motion) .overlay:not(.hidden) > .card {animation:zm-dialog-in 340ms var(--zm-motion-ease);}
+body:not(.lite):not(.no-motion) :is(.account-dialog,.zm-confirm-dialog)[open]::backdrop,body:not(.lite):not(.no-motion) .overlay:not(.hidden) {animation:zm-backdrop-in 240ms ease-out;}
+body:not(.lite):not(.no-motion) :is(.btn,.nav,.tab,.chip,.icon-btn,.ctl,.mini,.account-gear,.account-avatar-button,.account-name-button,.zm-confirm-actions button):active:not(:disabled) {scale:.96;}
+body:not(.lite):not(.no-motion) details summary::after {transition:transform 300ms var(--zm-motion-ease);}
+body:not(.lite):not(.no-motion) #socialFeed .account-dialog details[open] > :not(summary) {animation:zm-panel-in 340ms var(--zm-motion-ease);}
+.sheet-box,.zsel-box {transition:transform 340ms var(--zm-motion-ease);}
+#syncBar,#bannerBar {transition:transform 340ms var(--zm-motion-ease);}
+/* No opaque rectangle at the top of the account dialog. */
+#socialFeed .account-dialog .account-dialog-head {position:static;background:transparent;padding-block:0;}
+.mvolume .volume-glyph {display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;}
+.mvolume .volume-glyph svg {display:block;width:20px;height:20px;}
+/* User-provided font applies to text and form labels, not icon-only controls. */
+html.zm-custom-font body {font-family:ZmCustomInterface,"Segoe UI",Roboto,system-ui,sans-serif;}
+html.zm-custom-font :is(button,input,textarea,select,dialog) {font-family:inherit;}
+html.zm-custom-font :is(.icon-btn,.ctl,.window-control,#btnPlay,#mPlay,.volume-glyph) {font-family:system-ui,sans-serif;}
+.custom-font-box {min-width:0;margin:14px 0;padding:12px;border:1px solid var(--border);border-radius:16px;}
+.custom-font-row {display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+#customFontName {flex:1 1 100%;min-width:0;overflow-wrap:anywhere;}
+.custom-font-box .muted {font-size:12px;margin:8px 0 0;}
+.custom-font-box #customFontStatus:empty {display:none;}
+@media (prefers-reduced-motion:reduce) {body :is(.view.active,.view.active > *,details summary::after,.sheet-box,.zsel-box,#syncBar,#bannerBar,.account-dialog[open],.zm-confirm-dialog[open]) {animation:none!important;transition:none!important;}}
+body:is(.lite,.no-motion) :is(.view.active,.view.active > *,details summary::after,.sheet-box,.zsel-box,#syncBar,#bannerBar) {animation:none!important;transition:none!important;}
+/* Decorative effect is limited to the small playback button, not shadow/filter repaint. */
+body.is-playing:not(.lite):not(.no-motion) .carousel::after {animation:none;}
+body.is-playing .cover.center {animation:none;}
+body.is-playing:not(.lite):not(.no-motion):not(.zm-browse) .ctl.big::after {animation-duration:3.2s;}

@@ -1,0 +1,42 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {spawnSync} = require('node:child_process');
+test('Кэш учитывает версии пакетов, входные файлы и результаты генерации', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(),'zm-build-'));
+  try {
+    const put = (p,v) => {const dest=path.join(root,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,v);};
+    const helper = path.join(root,'scripts','build-cache.cjs');
+    put('scripts/build-cache.cjs',fs.readFileSync(path.join(__dirname,'..','scripts','build-cache.cjs')));
+    const run = (...args) => spawnSync(process.execPath,[helper,...args]).status;
+    put('package.json',JSON.stringify({devDependencies:{'@tauri-apps/cli':'^2'}}));
+    put('package-lock.json',JSON.stringify({packages:{'node_modules/@tauri-apps/cli':{version:'2.0.0'}}}));
+    assert.equal(run('check','deps','exe'),1);
+    put('node_modules/@tauri-apps/cli/package.json',JSON.stringify({version:'2.0.0'}));
+    put('node_modules/.bin/tauri'+(process.platform==='win32'?'.cmd':''),'cli');
+    assert.equal(run('mark','deps','exe'),0);
+    assert.equal(run('check','deps','exe'),0);
+    put('package-lock.json',JSON.stringify({packages:{'node_modules/@tauri-apps/cli':{version:'2.0.1'}}}));
+    assert.equal(run('check','deps','exe'),1);
+    put('src/brand-icons/default.png','logo1');
+    put('src-tauri/icons/icon.ico','ico');
+    put('src-tauri/icons/icon.png','png');
+    assert.equal(run('mark','exe-icon','exe','default'),0);
+    assert.equal(run('check','exe-icon','exe','default'),0);
+    put('src/brand-icons/default.png','logo2');
+    assert.equal(run('check','exe-icon','exe','default'),1);
+    assert.equal(run('mark','exe-icon','exe','default'),0);
+    fs.unlinkSync(path.join(root,'src-tauri/icons/icon.ico'));
+    assert.equal(run('check','exe-icon','exe','default'),1);
+    put('android-app/brand-icons/default.png','phone-logo');
+    put('android-app/package.json','{}');
+    put('android-app/package-lock.json','{}');
+    put('android-app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png','android-logo');
+    assert.equal(run('mark','apk-icon','apk','default'),0);
+    assert.equal(run('check','apk-icon','apk','default'),0);
+    put('android-app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png','modified-logo');
+    assert.equal(run('check','apk-icon','apk','default'),1);
+  } finally {fs.rmSync(root,{recursive:true,force:true});}
+});
