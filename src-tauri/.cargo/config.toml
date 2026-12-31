@@ -1,3 +1,0 @@
-# Вшиваем Visual C++ runtime в exe, чтобы на чужом ПК не требовались redistributable-пакеты
-[target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "target-feature=+crt-static"]
